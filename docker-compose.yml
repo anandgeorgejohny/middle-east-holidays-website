@@ -1,0 +1,19 @@
+# Local Postgres for development:  docker compose up -d
+# Then set DATABASE_URL=postgres://mett:mett@localhost:5432/mett_holidays
+# and run: npm run db:setup
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mett-holidays-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mett
+      POSTGRES_PASSWORD: mett
+      POSTGRES_DB: mett_holidays
+    ports:
+      - "5432:5432"
+    volumes:
+      - mett-db-data:/var/lib/postgresql/data
+
+volumes:
+  mett-db-data:

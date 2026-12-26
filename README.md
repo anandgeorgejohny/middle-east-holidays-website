@@ -1,0 +1,109 @@
+# Middle East Holidays — Complete Website
+
+The full website for **Middle East Holidays (Mett Tourism LLC)**, Dubai's
+destination management company since 1996. Frontend + backend in one
+Next.js codebase, ready to deploy on Vercel.
+
+- **Light theme**: ivory/sand editorial luxury, Fraunces serif + Outfit sans,
+  logo-green accent (`#18A44B`, sampled from the logo's triangle A).
+- **Dark theme**: soft grey (`#33383F` base, `#3E444C` surfaces — deliberately
+  not black), toggled from the header, persisted, respects system preference,
+  no flash on load.
+- **Real content only**: every price, package, branch and fact comes from
+  mettholidays.ae (verified 2026-12-26). No invented testimonials or stats.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local   # fill in ADMIN_TOKEN at minimum
+npm run dev                  # http://localhost:3000
+```
+
+Production check: `npm run build && npm start`
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `ADMIN_TOKEN` | Yes (for /admin) | Secret token for the enquiries inbox. Use a long random string. |
+| `DATABASE_URL` | Recommended | Postgres connection string. Without it, enquiries fall back to `data/store.json` in dev / in-memory on serverless — the WhatsApp + email handoff still delivers every lead, but set this in production for durable storage. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Public URL for sitemap/robots/OpenGraph. Defaults to `https://mettholidays.ae`. |
+
+## Database (optional but recommended)
+
+Any Postgres works — Neon, Supabase, Vercel Postgres, or local Docker:
+
+```bash
+docker compose up -d                       # local Postgres on :5432
+# DATABASE_URL=postgres://mett:mett@localhost:5432/mett_holidays
+npm run db:setup                           # creates tables (app also auto-creates)
+```
+
+Schema: `db/schema.sql` (`enquiries`, `newsletter_subscribers`).
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub.
+2. Vercel → **Add New Project** → import the repo (framework auto-detected: Next.js).
+3. Add environment variables: `ADMIN_TOKEN`, `DATABASE_URL`,
+   `NEXT_PUBLIC_SITE_URL` (your final domain).
+4. Deploy. Then attach the domain (e.g. `mettholidays.ae`) in
+   Project → Settings → Domains and update `NEXT_PUBLIC_SITE_URL` to match.
+
+## Pages
+
+| Route | What it is |
+|---|---|
+| `/` | Flagship home: cinematic hero (Dubai/Baku/Tbilisi crossfade + glass search), pillars, destination explorer, honest stats, packages, activities, why-us, FAQ, enquiry |
+| `/destinations`, `/destinations/[slug]` | Azerbaijan, Dubai, Georgia |
+| `/packages`, `/packages/[slug]` | Filterable packages; Baku has the full published itinerary |
+| `/activities` | Ain Dubai, Atlantis Aquaventure |
+| `/about` | Story since 1996, differentiators |
+| `/branches` | All 10 branches with call/email actions |
+| `/contact` | Enquiry form (prefill via `?destination=&package=&activity=&date=&travellers=&budget=`) |
+| `/admin` | Token-gated enquiries inbox with status workflow |
+| `/sitemap.xml`, `/robots.txt`, custom 404 | SEO + polish |
+
+## API (the backend)
+
+| Endpoint | Auth | Purpose |
+|---|---|---|
+| `GET /api/destinations` | — | Destination catalogue |
+| `GET /api/packages?destination=dubai&maxPrice=1200` | — | Packages, filterable |
+| `GET /api/activities` | — | Activities |
+| `POST /api/enquiries` | — | Submit enquiry (validated, honeypot + rate limit). Returns WhatsApp + mailto handoff links |
+| `GET /api/enquiries` | Bearer `ADMIN_TOKEN` | List enquiries |
+| `PATCH /api/enquiries/[id]` | Bearer `ADMIN_TOKEN` | Set status: `new` / `contacted` / `closed` |
+| `POST /api/newsletter` | — | Newsletter signup |
+| `GET /api/health` | — | Health + storage mode |
+
+## Admin inbox
+
+Open `/admin`, paste the `ADMIN_TOKEN`, and manage enquiries
+(new → contacted → closed). The token lives only in the tab's
+session storage.
+
+## Editing content
+
+All content lives in **`lib/data.ts`** — destinations, packages, activities,
+branches, FAQs, contact details. Add an entry there and the pages, API and
+sitemap pick it up automatically. Keep facts real: only publish prices and
+itineraries the company actually offers.
+
+Images are verified Unsplash URLs (see `docs/IMAGE_URLS.md`); swap in the
+company's own photography by replacing the URLs in `lib/data.ts`
+(add the host to `images.remotePatterns` in `next.config.ts` if needed).
+
+## Logo note
+
+The logo is embedded as base64 data URIs in `lib/logo.ts` (light + dark
+variants, transparent background) so the repo contains **zero binary
+dependencies** and renders identically wherever it's pushed. The processed
+PNGs are also in `public/` for reference. To update the logo, regenerate
+the data URIs from the new artwork and replace the two exports.
+
+## Tech
+
+Next.js (App Router, TypeScript) · Tailwind CSS v4 · Framer Motion ·
+Lucide icons · Postgres via `pg` (optional) · Vercel-ready.
