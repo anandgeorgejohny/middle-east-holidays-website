@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Sun, Moon, Menu, X, Phone, Mail, MapPin, MessageCircle, ArrowUpRight, Send, Check,
@@ -226,7 +226,8 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     );
 
   return (
-    <form onSubmit={submit} className={`flex ${compact ? "" : "max-w-md"} overflow-hidden rounded-full border border-line bg-surface p-1.5 shadow-sm focus-within:border-accent`}>
+    <div data-cta-hide>
+    <form method="post" action="/api/newsletter" onSubmit={submit} className={`flex ${compact ? "" : "max-w-md"} overflow-hidden rounded-full border border-line bg-surface p-1.5 shadow-sm focus-within:border-accent`}>
       <label htmlFor="newsletter-email" className="sr-only">Email for travel inspiration</label>
       <input
         id="newsletter-email"
@@ -244,14 +245,19 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
       >
         {state === "sending" ? "Joining…" : <>Join <Send size={14} /></>}
       </button>
-      {state === "error" && <span className="sr-only" role="alert">Subscription failed, please retry.</span>}
     </form>
+    {state === "error" && (
+      <p role="alert" className="mt-2 text-sm font-medium text-red-600 dark:text-red-300">
+        Subscription failed — please check your email and try again.
+      </p>
+    )}
+    </div>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-line bg-base2">
+    <footer data-cta-hide className="relative mt-24 border-t border-line bg-base2">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div>
           <Logo className="h-14" />
@@ -303,17 +309,75 @@ export function Footer() {
   );
 }
 
-/* Sticky mobile CTA bar */
+/**
+ * Sticky mobile quick-action bar — designed to NEVER obscure content
+ * (audit P1, 390x844 overlap):
+ *  - hidden until the user scrolls past the hero (~600px), so it can
+ *    never cover the hero search controls near the top of the page;
+ *  - auto-hides (slides down + pointer-events-none + removed from tab
+ *    order) whenever a [data-cta-hide] region intersects the viewport —
+ *    hero search, enquiry/newsletter forms, contact cards and footer;
+ *  - main has mobile bottom padding and the layout keeps a safe-area
+ *    spacer, so end-of-page content always clears the bar.
+ */
 export function MobileCta() {
+  const pathname = usePathname();
+  const [pastHero, setPastHero] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const intersecting = useRef(new Set<Element>());
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  useEffect(() => {
+    intersecting.current.clear();
+    setBlocked(false);
+    let observer: IntersectionObserver | null = null;
+    // Wait a frame so the new route's sections are in the DOM.
+    const raf = requestAnimationFrame(() => {
+      const targets = document.querySelectorAll("[data-cta-hide]");
+      if (!targets.length) return;
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) intersecting.current.add(entry.target);
+            else intersecting.current.delete(entry.target);
+          }
+          setBlocked(intersecting.current.size > 0);
+        },
+        { threshold: 0 }
+      );
+      targets.forEach((t) => observer!.observe(t));
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+    };
+  }, [pathname]);
+
+  const visible = pastHero && !blocked;
+  const tab = visible ? 0 : -1;
   return (
-    <div className="fixed inset-x-3 z-50 grid grid-cols-3 gap-2 lg:hidden" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.75rem)" }}>
-      <a href={SITE.hq.phoneHref} className="glass flex min-h-[48px] items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold text-ink">
+    <div
+      aria-hidden={!visible}
+      className={`fixed inset-x-3 z-50 grid grid-cols-3 gap-2 transition-all duration-500 ease-out motion-reduce:transition-none lg:hidden ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-[180%] opacity-0"
+      }`}
+      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.75rem)" }}
+    >
+      <a href={SITE.hq.phoneHref} tabIndex={tab} className="glass flex min-h-[48px] items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold text-ink">
         <Phone size={16} /> Call
       </a>
-      <a href={whatsappLink("Hello Middle East Holidays, I'd like to plan a trip.")} target="_blank" rel="noreferrer" className="liquid-glass liquid-green flex min-h-[48px] items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold">
+      <a href={whatsappLink("Hello Middle East Holidays, I'd like to plan a trip.")} target="_blank" rel="noreferrer" tabIndex={tab} className="liquid-glass liquid-green flex min-h-[48px] items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold">
         <MessageCircle size={16} /> WhatsApp
       </a>
-      <Link href="/contact" className="glass flex min-h-[48px] items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold text-ink">
+      <Link href="/contact" tabIndex={tab} className="glass flex min-h-[48px] items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold text-ink">
         <Send size={16} /> Enquire
       </Link>
     </div>

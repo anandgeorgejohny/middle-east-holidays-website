@@ -28,7 +28,7 @@ Production check: `npm run build && npm start`
 |---|---|---|
 | `ADMIN_TOKEN` | Yes (for /admin) | Secret token for the enquiries inbox. Use a long random string. |
 | `DATABASE_URL` | Recommended | Postgres connection string. Without it, enquiries fall back to `data/store.json` in dev / in-memory on serverless — the WhatsApp + email handoff still delivers every lead, but set this in production for durable storage. |
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Public URL for sitemap/robots/OpenGraph. Defaults to `https://mettholidays.ae`. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Single canonical origin for metadataBase, page canonicals, robots.txt and sitemap.xml. Defaults to `https://middle-east-holidays-website.vercel.app` (the live Vercel host). When the custom domain `mettholidays.ae` goes live, set this to `https://mettholidays.ae` so every indexing signal moves together. |
 
 ## Database (optional but recommended)
 
@@ -46,10 +46,12 @@ Schema: `db/schema.sql` (`enquiries`, `newsletter_subscribers`).
 
 1. Push this repo to GitHub.
 2. Vercel → **Add New Project** → import the repo (framework auto-detected: Next.js).
-3. Add environment variables: `ADMIN_TOKEN`, `DATABASE_URL`,
-   `NEXT_PUBLIC_SITE_URL` (your final domain).
-4. Deploy. Then attach the domain (e.g. `mettholidays.ae`) in
-   Project → Settings → Domains and update `NEXT_PUBLIC_SITE_URL` to match.
+3. Add environment variables: `ADMIN_TOKEN`, `DATABASE_URL`, and
+   `NEXT_PUBLIC_SITE_URL` (leave unset to use the Vercel host default).
+4. Deploy. When the custom domain (e.g. `mettholidays.ae`) goes live,
+   attach it in Project → Settings → Domains **and** set
+   `NEXT_PUBLIC_SITE_URL=https://mettholidays.ae`, then redeploy — canonicals,
+   robots.txt and sitemap.xml all follow that one variable.
 
 ## Pages
 

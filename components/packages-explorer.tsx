@@ -3,18 +3,27 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpDown, Compass } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Users, X } from "lucide-react";
 import { destinations, packages } from "@/lib/data";
 import { PackageCard, EASE } from "./ui";
 
 export function PackagesExplorer({
   initialDestination = "",
   initialMaxPrice = "",
+  initialDate = "",
+  initialTravellers = "",
 }: {
   initialDestination?: string;
   initialMaxPrice?: string;
+  /** Enquiry preferences from hero search — NOT live availability filters. */
+  initialDate?: string;
+  initialTravellers?: string;
 }) {
   const [destination, setDestination] = useState(initialDestination);
   const [maxPrice, setMaxPrice] = useState(initialMaxPrice);
+  const [date, setDate] = useState(initialDate);
+  const [travellers, setTravellers] = useState(initialTravellers);
   const [sort, setSort] = useState<"featured" | "low" | "high">("featured");
 
   const results = useMemo(() => {
@@ -66,11 +75,59 @@ export function PackagesExplorer({
         </label>
       </div>
 
-      <p className="mt-6 text-sm text-muted" role="status">
+      {(destination || maxPrice || date || travellers) && (
+        <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Your search preferences">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted">Your preferences</span>
+          {destination && (
+            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-strong">
+              {destinations.find((d) => d.slug === destination)?.country}
+              <button onClick={() => setDestination("")} aria-label="Clear destination preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-surface"><X size={14} /></button>
+            </span>
+          )}
+          {maxPrice && (
+            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-strong">
+              Up to {Number(maxPrice).toLocaleString()} AED
+              <button onClick={() => setMaxPrice("")} aria-label="Clear budget preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-surface"><X size={14} /></button>
+            </span>
+          )}
+          {date && (
+            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink">
+              <CalendarDays size={15} className="text-accent" /> {date}
+              <button onClick={() => setDate("")} aria-label="Clear date preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-accent-soft"><X size={14} /></button>
+            </span>
+          )}
+          {travellers && (
+            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink">
+              <Users size={15} className="text-accent" /> {travellers} traveller{travellers === "1" ? "" : "s"}
+              <button onClick={() => setTravellers("")} aria-label="Clear travellers preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-accent-soft"><X size={14} /></button>
+            </span>
+          )}
+        </div>
+      )}
+
+      <p className="mt-4 text-sm leading-relaxed text-muted" role="status">
         Showing {results.length} of {packages.length} packages
         {destination && <> in {destinations.find((d) => d.slug === destination)?.country}</>}
         {maxPrice && <> up to {Number(maxPrice).toLocaleString()} AED</>}.
+        {(date || travellers) && (
+          <> Date and traveller count are enquiry preferences, not live
+          availability filtering — availability for your dates is confirmed
+          when you enquire.</>
+        )}
       </p>
+      {(date || travellers) && (
+        <Link
+          href={`/contact?${new URLSearchParams({
+            ...(destination ? { destination: destinations.find((d) => d.slug === destination)?.country ?? "" } : {}),
+            ...(date ? { date } : {}),
+            ...(travellers ? { travellers } : {}),
+            ...(maxPrice ? { budget: `Up to ${Number(maxPrice).toLocaleString()} AED` } : {}),
+          }).toString()}`}
+          className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-95"
+        >
+          Enquire with these preferences
+        </Link>
+      )}
 
       <motion.div layout className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
@@ -98,7 +155,7 @@ export function PackagesExplorer({
             Tell us your budget and dates and we will build one for you.
           </p>
           <button
-            onClick={() => { setDestination(""); setMaxPrice(""); }}
+            onClick={() => { setDestination(""); setMaxPrice(""); setDate(""); setTravellers(""); }}
             className="mt-6 rounded-full bg-accent px-6 py-3 font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95"
           >
             Clear filters

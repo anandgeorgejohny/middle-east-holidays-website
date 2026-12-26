@@ -4,9 +4,10 @@ import { PageHero, DestinationCard, SectionHeading, Reveal } from "@/components/
 import { TrustRow } from "@/components/home";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/destinations" },
   title: "Destinations",
   description: "Top destinations for your next vacation with Middle East Holidays: Azerbaijan (Baku), Dubai and Georgia (Tbilisi) — special tours since 1996.",
-  openGraph: { title: "Destinations | Middle East Holidays", description: "Azerbaijan, Dubai and Georgia — discover each with our special tours." },
+  openGraph: { url: "/destinations", title: "Destinations | Middle East Holidays", description: "Azerbaijan, Dubai and Georgia — discover each with our special tours." },
 };
 
 export default function DestinationsPage() {
@@ -21,7 +22,12 @@ export default function DestinationsPage() {
         imageAlt="Dubai skyline with the Burj Khalifa at dusk"
       />
       <section className="mx-auto max-w-7xl px-5 py-16">
-        <div className="grid gap-6 md:grid-cols-3">
+        <SectionHeading
+          eyebrow="Signature destinations"
+          title="Azerbaijan, Dubai"
+          accent="and Georgia."
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {destinations.map((d, i) => (
             <DestinationCard key={d.slug} dest={d} index={i} tall />
           ))}

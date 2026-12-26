@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin, Clock } from "lucide-react";
-import { formatAed, type TourPackage, type Destination, type Activity } from "@/lib/data";
+import { formatAed, PRICE_BASIS, type TourPackage, type Destination, type Activity } from "@/lib/data";
 import { TiltTile } from "./materials";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -80,7 +80,7 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
 
 export function PriceTag({ price, was, light = false }: { price: number; was?: number; light?: boolean }) {
   return (
-    <span className="inline-flex items-baseline gap-2">
+    <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
       <span className={`text-xs font-semibold uppercase tracking-wider ${light ? "text-white/70" : "text-muted"}`}>from</span>
       <span className={`font-display text-2xl ${light ? "text-white" : "text-ink"}`}>{formatAed(price)}</span>
       {was && (
@@ -94,8 +94,8 @@ export function PackageCard({ pkg, index = 0 }: { pkg: TourPackage; index?: numb
   return (
     <Reveal delay={index * 0.12} className="h-full">
      <TiltTile label="View">
-      <article className="lift group h-full overflow-hidden rounded-[1.75rem] border border-line bg-surface">
-        <Link href={`/packages/${pkg.slug}`} className="zoom-img relative block aspect-[16/10] overflow-hidden">
+      <article className="lift group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface">
+        <Link href={`/packages/${pkg.slug}`} className="zoom-img relative block aspect-[16/10] shrink-0 overflow-hidden">
           <Image src={pkg.image} alt={pkg.imageAlt} fill quality={85} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="object-cover" />
           <span className="glass-dark absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white">
             <MapPin size={13} /> {pkg.city}
@@ -109,18 +109,33 @@ export function PackageCard({ pkg, index = 0 }: { pkg: TourPackage; index?: numb
             </span>
           )}
         </Link>
-        <div className="p-6">
+        <div className="flex flex-1 flex-col p-6">
           <h3 className="font-display text-2xl text-ink">{pkg.title}</h3>
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{pkg.summary}</p>
-          <div className="mt-5 flex items-end justify-between gap-3 border-t border-line pt-5">
-            <PriceTag price={pkg.priceAed} was={pkg.wasPriceAed} />
+          <dl className="mt-4 grid grid-cols-3 gap-3 text-xs">
+            {([
+              ["Duration", pkg.comparison.duration],
+              ["Flight", pkg.comparison.flight],
+              ["Hotel", pkg.comparison.hotel],
+            ] as const).map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-bold uppercase tracking-wider text-muted">{label}</dt>
+                <dd className="mt-1 leading-snug text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-auto pt-5">
+            <p className="text-xs leading-relaxed text-muted">{PRICE_BASIS}</p>
+            <div className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-4">
+            <div className="min-w-0"><PriceTag price={pkg.priceAed} was={pkg.wasPriceAed} /></div>
             <Link
               href={`/packages/${pkg.slug}`}
-              className="liquid-glass group/btn flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-strong hover:text-accent-strong"
+              className="liquid-glass group/btn flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-strong hover:text-accent-strong"
             >
               View trip
               <ArrowRight size={15} className="transition-transform group-hover/btn:translate-x-0.5" />
             </Link>
+            </div>
           </div>
         </div>
       </article>
@@ -144,7 +159,7 @@ export function DestinationCard({ dest, index = 0, tall = false }: { dest: Desti
         </span>
         <span className="absolute inset-x-0 bottom-0 p-6 text-white">
           <span className="text-xs font-bold uppercase tracking-[0.24em] text-white/75">{dest.city}</span>
-          <span className="mt-1 block font-display text-3xl">{dest.country}</span>
+          <h3 className="mt-1 font-display text-3xl">{dest.country}</h3>
           <span className="mt-1 block max-w-sm text-sm text-white/85">{dest.headline}</span>
         </span>
       </Link>
@@ -157,24 +172,35 @@ export function ActivityCard({ activity, index = 0 }: { activity: Activity; inde
   return (
     <Reveal delay={index * 0.12} className="h-full">
      <TiltTile label="Enquire">
-      <article className="lift group h-full overflow-hidden rounded-[1.75rem] border border-line bg-surface">
-        <div className="zoom-img relative aspect-[16/9] overflow-hidden">
+      <article className="lift group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface">
+        <div className="zoom-img relative aspect-[16/9] shrink-0 overflow-hidden">
           <Image src={activity.image} alt={activity.imageAlt} fill quality={85} sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
           <span className="glass-dark absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white">
             <MapPin size={13} /> {activity.city}
           </span>
         </div>
-        <div className="p-6">
+        <div className="flex flex-1 flex-col p-6">
           <h3 className="font-display text-2xl text-ink">{activity.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">{activity.blurb}</p>
-          <div className="mt-5 flex items-end justify-between gap-3 border-t border-line pt-5">
-            <PriceTag price={activity.priceAed} />
-            <Link
-              href={`/contact?activity=${activity.slug}`}
-              className="liquid-glass flex min-h-[44px] items-center rounded-full bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-strong"
-            >
-              Enquire
-            </Link>
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-xs sm:grid-cols-4">
+            {activity.details.map((d) => (
+              <div key={d.label}>
+                <dt className="font-bold uppercase tracking-wider text-muted">{d.label}</dt>
+                <dd className="mt-1 leading-snug text-ink">{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-auto pt-5">
+            <p className="text-xs leading-relaxed text-muted">{PRICE_BASIS}</p>
+            <div className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-4">
+              <div className="min-w-0"><PriceTag price={activity.priceAed} /></div>
+              <Link
+                href={`/contact?activity=${activity.slug}`}
+                className="liquid-glass flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-accent-soft px-4 py-2.5 text-sm font-semibold text-accent-strong"
+              >
+                Enquire
+              </Link>
+            </div>
           </div>
         </div>
       </article>

@@ -199,6 +199,7 @@ export function SearchBar() {
   const input = "w-full min-w-0 bg-transparent text-base font-semibold text-ink focus:outline-none md:text-sm";
 
   return (
+    <div data-cta-hide>
     <form onSubmit={submit} className="glass flex flex-col gap-1 rounded-[1.75rem] p-2 md:flex-row md:items-center md:rounded-full" aria-label="Search journeys">
       <label className={field}>
         <Plane size={19} className="shrink-0 text-accent" />
@@ -216,16 +217,16 @@ export function SearchBar() {
       <label className={field}>
         <CalendarDays size={19} className="shrink-0 text-accent" />
         <span className="min-w-0 flex-1">
-          <span className={label}>Dates</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={input} aria-label="Travel date" />
+          <span className={label}>Date (preference)</span>
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={input} aria-label="Preferred travel date" />
         </span>
       </label>
       <span className="hidden h-10 w-px bg-line md:block" aria-hidden />
       <label className={field}>
         <Users size={19} className="shrink-0 text-accent" />
         <span className="min-w-0 flex-1">
-          <span className={label}>Travellers</span>
-          <select value={travellers} onChange={(e) => setTravellers(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Travellers">
+          <span className={label}>Travellers (preference)</span>
+          <select value={travellers} onChange={(e) => setTravellers(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Preferred number of travellers">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <option key={n} value={n}>{n} {n === 1 ? "traveller" : "travellers"}</option>
             ))}
@@ -250,6 +251,10 @@ export function SearchBar() {
         <Search size={18} /> Search journeys
       </button>
     </form>
+    <p className="mt-3 text-center text-xs font-medium text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">
+      Date and travellers are preferences — availability is confirmed on enquiry, not live-filtered here.
+    </p>
+    </div>
   );
 }
 

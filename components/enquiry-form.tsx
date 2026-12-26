@@ -62,7 +62,7 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
   }
 
   return (
-    <div className="relative">
+    <div className="relative" data-cta-hide>
       <AnimatePresence mode="wait">
         {state === "done" ? (
           <motion.div
@@ -95,6 +95,8 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
         ) : (
           <motion.form
             key="form"
+            method="post"
+            action="/api/enquiries"
             onSubmit={submit}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -164,7 +166,8 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
 
             {state === "error" && (
               <p role="alert" className="mt-4 rounded-2xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-300">
-                {error}
+                {error} Your details were not sent — please check the fields and
+                try again, or reach us on WhatsApp at +971 52 633 6559.
               </p>
             )}
 
@@ -175,8 +178,9 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
             >
               {state === "sending" ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : <><Send size={18} /> Send enquiry</>}
             </button>
-            <p className="mt-3 text-center text-xs text-muted">
-              No spam, ever. Our team replies personally — usually the same day.
+            <p className="mt-3 text-center text-xs leading-relaxed text-muted">
+              By sending, you agree we may contact you about this enquiry on
+              WhatsApp/email. No spam, ever — our team replies personally.
             </p>
           </motion.form>
         )}

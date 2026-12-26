@@ -6,12 +6,23 @@
  * add an entry below; pages, API routes and the sitemap pick it up.
  */
 
+/**
+ * Single canonical origin for metadataBase, canonicals, robots and sitemap.
+ * Defaults to the live Vercel host; when the custom domain
+ * (mettholidays.ae) goes live, set NEXT_PUBLIC_SITE_URL to it in Vercel
+ * so every indexing signal moves to that host together.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://middle-east-holidays-website.vercel.app"
+).replace(/\/$/, "");
+
 export const SITE = {
   name: "Middle East Holidays",
   legalName: "Mett Tourism LLC",
   tagline: "Find your special tour today",
   established: 1996,
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mettholidays.ae",
+  url: SITE_URL,
   hq: {
     address: "Al Dar Building, M Floor Office No. M22, Deira, Dubai, UAE",
     phoneDisplay: "+971 4 222 2299",
@@ -19,7 +30,11 @@ export const SITE = {
     whatsappDisplay: "+971 52 633 6559",
     whatsappNumber: "971526336559",
     email: "info@mettholidays.ae",
-    operationsEmail: "operations@metholidays.ae",
+    // The old site footer listed an operations address on a misspelled,
+    // non-resolving domain variant (audit 2026-12-26). Until the owner
+    // confirms a real operations mailbox, operations enquiries go to the
+    // working info@ address — do not reintroduce the broken domain.
+    operationsEmail: "info@mettholidays.ae",
   },
   regions: ["UAE", "Asia", "CIS", "Europe", "GCC"],
 };
@@ -134,7 +149,36 @@ export interface TourPackage {
   exclusions: string[];
   itinerary?: { day: string; title: string }[];
   itineraryNote?: string;
+  /** Standardised comparison fields — honest values only, never invented. */
+  comparison: PackageComparison;
 }
+
+export interface PackageComparison {
+  duration: string;
+  flight: string;
+  hotel: string;
+  transfers: string;
+  visa: string;
+  meals: string;
+  cancellation: string;
+}
+
+/** Shown wherever a from-price appears. */
+export const PRICE_BASIS =
+  "From price in AED — final quote depends on travel dates, availability and group size.";
+
+/** Honest value for anything the published offer does not specify. */
+export const QUOTE_CONFIRMED = "Confirmed in your personalised quote";
+
+const quoteComparison = (duration: string): PackageComparison => ({
+  duration,
+  flight: QUOTE_CONFIRMED,
+  hotel: QUOTE_CONFIRMED,
+  transfers: QUOTE_CONFIRMED,
+  visa: QUOTE_CONFIRMED,
+  meals: QUOTE_CONFIRMED,
+  cancellation: QUOTE_CONFIRMED,
+});
 
 const bakuInclusions = [
   "Flight",
@@ -168,6 +212,15 @@ export const packages: TourPackage[] = [
       { day: "Day 03", title: "Apsheron and Gobustan tour" },
       { day: "Day 04", title: "Check out + departure" },
     ],
+    comparison: {
+      duration: "4 days (published itinerary)",
+      flight: "Included",
+      hotel: "Accommodation with breakfast included",
+      transfers: "Airport transfers + transportation included",
+      visa: QUOTE_CONFIRMED,
+      meals: "Breakfast included; lunch & dinner excluded",
+      cancellation: QUOTE_CONFIRMED,
+    },
   },
   {
     slug: "georgia-tbilisi",
@@ -184,6 +237,7 @@ export const packages: TourPackage[] = [
     exclusions: ["Confirmed with your personalised quote"],
     itineraryNote:
       "Every Georgia trip is tailored, so we share the full day-by-day itinerary with your personalised quote on enquiry — no generic template.",
+    comparison: quoteComparison("Customised — confirmed in your personalised quote"),
   },
   {
     slug: "dubai-and-abu-dhabi",
@@ -200,6 +254,7 @@ export const packages: TourPackage[] = [
     exclusions: ["Confirmed with your personalised quote"],
     itineraryNote:
       "Tell us your dates and interests and we will share the full day-by-day itinerary with your personalised quote on enquiry.",
+    comparison: quoteComparison("Customised — confirmed in your personalised quote"),
   },
 ];
 
@@ -211,7 +266,16 @@ export interface Activity {
   blurb: string;
   image: string;
   imageAlt: string;
+  /** Standardised detail fields — honest values only, never invented. */
+  details: { label: string; value: string }[];
 }
+
+const activityDetails = [
+  { label: "Duration", value: QUOTE_CONFIRMED },
+  { label: "Entry / tickets", value: QUOTE_CONFIRMED },
+  { label: "Transfers", value: QUOTE_CONFIRMED },
+  { label: "Cancellation", value: QUOTE_CONFIRMED },
+];
 
 export const activities: Activity[] = [
   {
@@ -222,6 +286,7 @@ export const activities: Activity[] = [
     blurb: "See Dubai from the world's largest observation wheel on Bluewaters Island — skyline, Palm and Gulf in one slow, spectacular rotation.",
     image: IMAGES.ainDubai,
     imageAlt: "Ain Dubai observation wheel and Dubai skyline",
+    details: activityDetails,
   },
   {
     slug: "atlantis-aquaventure-waterpark",
@@ -231,6 +296,7 @@ export const activities: Activity[] = [
     blurb: "Slides, river rides and beach time at Atlantis, The Palm — one of Dubai's most-loved family days out.",
     image: IMAGES.atlantis,
     imageAlt: "Atlantis The Palm resort and Aquaventure Waterpark, Dubai",
+    details: activityDetails,
   },
 ];
 

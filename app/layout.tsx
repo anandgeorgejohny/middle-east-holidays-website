@@ -20,6 +20,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  alternates: { canonical: "/" },
   title: {
     default: "Middle East Holidays — Find Your Special Tour Today",
     template: "%s | Middle East Holidays",
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" className="pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] lg:pb-0">{children}</main>
         <Footer />
         <MobileCta />
         <CursorMount />

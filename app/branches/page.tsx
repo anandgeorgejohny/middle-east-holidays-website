@@ -4,9 +4,10 @@ import { branches, SITE, whatsappLink, IMAGES } from "@/lib/data";
 import { PageHero, Reveal, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/branches" },
   title: "Our Branches",
   description: "Middle East Holidays branches: Dubai HQ (Deira), Colombo, Manila, Bangalore, Perinthalmanna, Calicut, Chennai, Vadakkancherry, Mangalore and Mumbai.",
-  openGraph: { title: "Branches | Middle East Holidays", description: "10 branches — Dubai HQ plus India, Sri Lanka and Philippines." },
+  openGraph: { url: "/branches", title: "Branches | Middle East Holidays", description: "10 branches — Dubai HQ plus India, Sri Lanka and Philippines." },
 };
 
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
@@ -41,14 +42,14 @@ export default function BranchesPage() {
                 <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted">
                   <MapPin size={16} className="mt-0.5 shrink-0 text-accent" /> {branch.address}
                 </p>
-                <div className="mt-4 space-y-2 text-sm">
+                <div className="mt-2 text-sm">
                   {branch.phones.map((phone) => (
-                    <a key={phone} href={telHref(phone)} className="flex items-center gap-2 font-medium text-ink transition-colors hover:text-accent-strong">
-                      <Phone size={15} className="text-accent" /> {phone}
+                    <a key={phone} href={telHref(phone)} className="-mx-2 flex min-h-[44px] items-center gap-2 rounded-xl px-2 py-2 font-medium text-ink transition-colors hover:bg-accent-soft hover:text-accent-strong">
+                      <Phone size={15} className="shrink-0 text-accent" /> {phone}
                     </a>
                   ))}
-                  <a href={`mailto:${branch.email}`} className="flex items-center gap-2 font-medium text-ink transition-colors hover:text-accent-strong">
-                    <Mail size={15} className="text-accent" /> {branch.email}
+                  <a href={`mailto:${branch.email}`} className="-mx-2 flex min-h-[44px] items-center gap-2 break-all rounded-xl px-2 py-2 font-medium text-ink transition-colors hover:bg-accent-soft hover:text-accent-strong">
+                    <Mail size={15} className="shrink-0 text-accent" /> {branch.email}
                   </a>
                 </div>
                 <div className="mt-auto flex gap-2 pt-6">

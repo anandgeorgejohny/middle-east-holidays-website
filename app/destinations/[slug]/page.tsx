@@ -20,7 +20,8 @@ export async function generateMetadata({
   return {
     title: `${dest.country} Tours`,
     description: dest.blurb,
-    openGraph: { title: `${dest.country} | Middle East Holidays`, description: dest.blurb, images: [dest.image] },
+    alternates: { canonical: `/destinations/${dest.slug}` },
+    openGraph: { url: `/destinations/${dest.slug}`, title: `${dest.country} | Middle East Holidays`, description: dest.blurb, images: [dest.image] },
   };
 }
 

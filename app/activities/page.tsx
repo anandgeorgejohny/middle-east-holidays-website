@@ -5,9 +5,10 @@ import { activities, IMAGES } from "@/lib/data";
 import { PageHero, ActivityCard, SectionHeading, Reveal } from "@/components/ui";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/activities" },
   title: "Activities",
   description: "Popular Dubai activities with Middle East Holidays: Ain Dubai Observation Wheel and Atlantis Aquaventure Waterpark, from 666 AED.",
-  openGraph: { title: "Activities | Middle East Holidays", description: "Ain Dubai and Atlantis Aquaventure, from 666 AED." },
+  openGraph: { url: "/activities", title: "Activities | Middle East Holidays", description: "Ain Dubai and Atlantis Aquaventure, from 666 AED." },
 };
 
 export default function ActivitiesPage() {
@@ -22,7 +23,13 @@ export default function ActivitiesPage() {
         imageAlt="Ain Dubai observation wheel and Dubai skyline"
       />
       <section className="mx-auto max-w-7xl px-5 py-16">
-        <div className="grid gap-6 md:grid-cols-2">
+        <SectionHeading
+          eyebrow="Bookable experiences"
+          title="Popular Dubai"
+          accent="activities."
+          text="From prices in AED — final quote depends on travel dates, availability and group size. Duration, entry, transfers and cancellation are confirmed in your personalised quote."
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {activities.map((a, i) => (
             <ActivityCard key={a.slug} activity={a} index={i} />
           ))}

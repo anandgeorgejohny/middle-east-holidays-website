@@ -7,9 +7,10 @@ import { PageHero, Reveal, SectionHeading, Counter, DestinationCard } from "@/co
 import { TrustRow } from "@/components/home";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us",
   description: "Middle East Holidays was established in 1996 as a destination management company in the UAE. Dubai-based, serving Asia, CIS, Europe and GCC with 24/7 support.",
-  openGraph: { title: "About Middle East Holidays", description: "A Dubai-based DMC since 1996 — best quality services, travellers security, 24/7 support." },
+  openGraph: { url: "/about", title: "About Middle East Holidays", description: "A Dubai-based DMC since 1996 — best quality services, travellers security, 24/7 support." },
 };
 
 const diffIcons = [Gem, ShieldCheck, HeartHandshake];
