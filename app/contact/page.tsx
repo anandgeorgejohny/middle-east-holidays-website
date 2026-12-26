@@ -25,6 +25,7 @@ export default async function ContactPage({
     <>
       <PageHero
         eyebrow="Contact us"
+        breadcrumb="Contact"
         title="Let's talk about"
         accent="your travel dreams."
         text="Talk about and plan what your travel dreams are this year — we will help you make them come true."
@@ -35,7 +36,7 @@ export default async function ContactPage({
         <div data-cta-hide className="grid items-start gap-12 lg:grid-cols-[1fr_1.35fr]">
           <div className="space-y-4 lg:sticky lg:top-28">
             <Reveal>
-              <div className="rounded-[2rem] border border-line bg-surface p-7">
+              <div className="glass rounded-[2rem] p-7">
                 <h2 className="font-display text-2xl text-ink">{SITE.legalName}</h2>
                 <ul className="mt-5 space-y-4 text-muted">
                   <li className="flex items-start gap-3"><MapPin size={19} className="mt-0.5 shrink-0 text-accent" /> {SITE.hq.address}</li>
@@ -54,7 +55,7 @@ export default async function ContactPage({
               <a
                 href={whatsappLink("Hello Middle East Holidays, I'd like to plan a trip.")}
                 target="_blank" rel="noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-semibold text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
+                className="liquid-glass liquid-green flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 py-4 font-bold transition-transform hover:scale-[1.02] active:scale-95"
               >
                 <MessageCircle size={19} /> Message us on WhatsApp
               </a>
@@ -73,7 +74,7 @@ export default async function ContactPage({
             />
           </Reveal>
         </div>
-        <div className="mt-24"><Faq /></div>
+        <div id="faq" className="mt-24 scroll-mt-28"><Faq /></div>
       </section>
     </>
   );

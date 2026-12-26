@@ -4,11 +4,13 @@ The full website for **Middle East Holidays (Mett Tourism LLC)**, Dubai's
 destination management company since 1996. Frontend + backend in one
 Next.js codebase, ready to deploy on Vercel.
 
-- **Light theme**: ivory/sand editorial luxury, Fraunces serif + Outfit sans,
-  logo-green accent (`#18A44B`, sampled from the logo's triangle A).
-- **Dark theme**: soft grey (`#33383F` base, `#3E444C` surfaces — deliberately
-  not black), toggled from the header, persisted, respects system preference,
-  no flash on load.
+- **Design**: "Modern Liquid Luxury" concept redesign — Instrument Sans
+  headings + Manrope body, floating liquid-glass capsule navigation,
+  cinematic heroes, glass search/stats/cards with emerald edge glow.
+- **Dark theme (default)**: midnight charcoal-teal (`#0B1512`) with emerald
+  accent (`#2FE673`), matching the concept. **Light theme**: same layout in
+  ivory/sand with deep-green text. Toggled from the header, persisted
+  (stored preference wins over the dark default), no flash on load.
 - **Real content only**: every price, package, branch and fact comes from
   mettholidays.ae (verified 2026-12-26). No invented testimonials or stats.
 

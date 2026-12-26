@@ -66,7 +66,7 @@ export default async function PackagePage({
               <a
                 href={whatsappLink(`Hello Middle East Holidays, I'm interested in the ${pkg.title} package (from ${pkg.priceAed} AED).`)}
                 target="_blank" rel="noreferrer"
-                className="flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95"
+                className="flex min-h-[44px] items-center gap-2 liquid-glass liquid-green rounded-full px-5 py-2.5 text-sm font-bold transition-transform hover:scale-[1.04] active:scale-95"
               >
                 <MessageCircle size={16} /> Ask on WhatsApp
               </a>
@@ -101,10 +101,10 @@ export default async function PackagePage({
                 {pkg.itinerary.map((day, i) => (
                   <Reveal key={day.day} delay={i * 0.1}>
                     <li className="relative flex gap-5 pb-8 pl-8 last:pb-0">
-                      <span className="absolute -left-[13px] top-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-bold text-white">
+                      <span className="absolute -left-[13px] top-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-bold text-[#04240f]">
                         {i + 1}
                       </span>
-                      <div className="lift w-full rounded-3xl border border-line bg-surface p-6">
+                      <div className="lift neu w-full rounded-3xl p-6">
                         <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent-strong">{day.day}</p>
                         <h3 className="mt-1 font-display text-2xl text-ink">{day.title}</h3>
                       </div>
@@ -132,7 +132,7 @@ export default async function PackagePage({
             </div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <Reveal>
-                <div className="h-full rounded-[2rem] border border-line bg-surface p-7">
+                <div className="h-full glass rounded-[2rem] p-7">
                   <h3 className="font-display text-2xl text-ink">Inclusions</h3>
                   <ul className="mt-4 space-y-3">
                     {pkg.inclusions.map((item) => (
@@ -144,12 +144,12 @@ export default async function PackagePage({
                 </div>
               </Reveal>
               <Reveal delay={0.12}>
-                <div className="h-full rounded-[2rem] border border-line bg-surface p-7">
+                <div className="h-full glass rounded-[2rem] p-7">
                   <h3 className="font-display text-2xl text-ink">Exclusions</h3>
                   <ul className="mt-4 space-y-3">
                     {pkg.exclusions.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-muted">
-                        <XCircle size={19} className="mt-0.5 shrink-0 text-gold" /> {item}
+                        <XCircle size={19} className="mt-0.5 shrink-0 text-[#e8a13a]" /> {item}
                       </li>
                     ))}
                   </ul>
@@ -158,7 +158,7 @@ export default async function PackagePage({
             </div>
 
             <Reveal className="mt-6">
-              <div className="rounded-[2rem] border border-line bg-surface p-7">
+              <div className="glass rounded-[2rem] p-7">
                 <h3 className="font-display text-2xl text-ink">At a glance</h3>
                 <dl className="mt-5 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
                   {([
@@ -189,7 +189,7 @@ export default async function PackagePage({
           <div className="lg:sticky lg:top-28">
             <Reveal delay={0.1}>
               <h2 className="mb-5 font-display text-3xl text-ink">
-                Enquire about <em className="text-gradient not-italic">this trip</em>
+                Enquire about <em className="text-gradient">this trip</em>
               </h2>
               <EnquiryForm prefill={{ packageSlug: pkg.slug, destination: dest?.country }} />
             </Reveal>

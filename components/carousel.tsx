@@ -99,14 +99,14 @@ export function PackagesCarousel() {
           <button
             onClick={() => goTo(index - 1)}
             aria-label="Previous package"
-            className="neu grid h-11 w-11 place-items-center rounded-full text-ink transition-transform active:scale-90"
+            className="glass grid h-11 w-11 place-items-center rounded-full text-ink transition-transform hover:scale-105 active:scale-90"
           >
             <ArrowLeft size={18} />
           </button>
           <button
             onClick={() => goTo(index + 1)}
             aria-label="Next package"
-            className="neu grid h-11 w-11 place-items-center rounded-full text-ink transition-transform active:scale-90"
+            className="liquid-glass liquid-green grid h-11 w-11 place-items-center rounded-full transition-transform active:scale-90"
           >
             <ArrowRight size={18} />
           </button>

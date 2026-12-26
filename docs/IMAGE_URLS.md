@@ -61,3 +61,14 @@ Save-Data, 2g/3g, or prefers-reduced-motion: poster image only.
   of Aquaventure" on the source page), not slides inside the waterpark.
 - Unsplash License: free for commercial use, attribution not required
   (photographers named above where the source page credited them).
+
+## Concept redesign additions (verified 2026-12-27, curl 200 image/jpeg at w=2400)
+
+| Subject | URL | Status |
+|---------|-----|--------|
+| Dubai Fountain + Burj Khalifa at night (home featured / hero poster layer) | https://images.unsplash.com/photo-1702257795777-89c06fad8124?q=85&w=2400&auto=format&fit=crop | 200 |
+| Gergeti Trinity Church, Kazbegi, Georgia (Iman Gozal / Unsplash, via anemoialuxurytravel.com credit) | https://images.unsplash.com/photo-1563284223-333497472e88?q=85&w=2400&auto=format&fit=crop | 200 |
+| Sheikh Zayed Grand Mosque, Abu Dhabi (hero tier of #4) | https://images.unsplash.com/photo-1619729239841-d7354ebf9bb3?q=85&w=2400&auto=format&fit=crop | 200 |
+| Burj Khalifa + Dubai skyline at dusk (footer band, hero video poster) | https://images.unsplash.com/photo-1652707228067-25672fa0b082?q=85&w=2400&auto=format&fit=crop | 200 |
+| Baku Flame Towers (hero tier of #2) | https://images.unsplash.com/photo-1744791986127-db0986bf3606?q=85&w=2400&auto=format&fit=crop | 200 |
+| Dubai desert dunes (footer band, left layer) | https://images.unsplash.com/photo-1576159470850-494c8b17aca0?q=85&w=2400&auto=format&fit=crop | 200 |

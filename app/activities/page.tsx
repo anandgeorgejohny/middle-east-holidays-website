@@ -16,6 +16,7 @@ export default function ActivitiesPage() {
     <>
       <PageHero
         eyebrow="Popular activities"
+        breadcrumb="Experiences"
         title="Dubai, from"
         accent="every angle."
         text="Quality activities at great prices — book last minute, skip lines and explore easier with our home team in Deira."
@@ -35,9 +36,9 @@ export default function ActivitiesPage() {
           ))}
         </div>
         <Reveal className="mt-16">
-          <div className="rounded-[2rem] border border-line bg-surface p-8 sm:p-10">
+          <div className="glass rounded-[2rem] p-8 sm:p-10">
             <SectionHeading eyebrow="Make a trip of it" title="Pair activities with" accent="a full package." text="Our Dubai & Abu Dhabi package starts from 666 AED — add Ain Dubai or Atlantis and let us handle the rest." />
-            <Link href="/packages/dubai-and-abu-dhabi" className="group mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95">
+            <Link href="/packages/dubai-and-abu-dhabi" className="group mt-6 inline-flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.04] active:scale-95">
               View Dubai &amp; Abu Dhabi package <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

@@ -82,7 +82,7 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {handoff && (
                 <>
-                  <a href={handoff.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95">
+                  <a href={handoff.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3 font-bold transition-transform hover:scale-[1.04] active:scale-95">
                     <MessageCircle size={18} /> Continue on WhatsApp
                   </a>
                   <a href={handoff.mailto} className="flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 font-semibold text-ink transition-transform hover:scale-[1.04] active:scale-95">
@@ -101,7 +101,7 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -12 }}
-            className="rounded-[2rem] border border-line bg-surface/80 p-6 shadow-xl backdrop-blur sm:p-8"
+            className="glass rounded-[2rem] p-6 sm:p-8"
             aria-label="Travel enquiry form"
           >
             {/* Honeypot — hidden from humans, catches bots */}

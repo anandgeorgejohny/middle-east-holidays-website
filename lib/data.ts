@@ -54,7 +54,7 @@ const img = (id: string, w = 1600, q = 85) =>
 
 export const IMAGES = {
   dubaiHero: img("photo-1744094994762-510ada8cd1ef", 2400), // Burj Khalifa, Downtown Dubai
-  dubai: img("photo-1652707228067-25672fa0b082", 1600), // Burj Khalifa sunset
+  dubai: img("photo-1652707228067-25672fa0b082", 2400), // Burj Khalifa + skyline at dusk (footer band / hero poster)
   bakuHero: img("photo-1744791986127-db0986bf3606", 2400), // Flame Towers, Baku
   baku: img("photo-1746382319834-9d45f941df44", 1600), // Baku Old City, Maiden Tower
   tbilisiHero: img("photo-1707833634540-f4c92117d68c", 2400), // Narikala Fortress, Tbilisi
@@ -63,6 +63,10 @@ export const IMAGES = {
   ainDubai: img("photo-1721974303220-57d1d812ed2a", 1600), // Ain Dubai over Bluewaters
   atlantis: img("photo-1724528074528-4e9402289d24", 1600), // Atlantis The Palm
   desert: img("photo-1576159470850-494c8b17aca0", 2400), // Dubai desert dunes (full-bleed band)
+  // Concept redesign imagery (curl-verified 200 image/jpeg at w=2400, 2026-12-27):
+  dubaiFountain: img("photo-1702257795777-89c06fad8124", 2400), // Dubai Fountain + Burj Khalifa at night
+  gergeti: img("photo-1563284223-333497472e88", 2400), // Gergeti Trinity Church, Kazbegi (Iman Gozal / Unsplash)
+  abuDhabiHero: img("photo-1619729239841-d7354ebf9bb3", 2400), // Sheikh Zayed Grand Mosque, hero tier
 };
 
 /**
@@ -80,7 +84,7 @@ export const HERO_VIDEO = {
     "https://videos.pexels.com/video-files/14918326/14918326-hd_1920_1080_24fps.mp4", // 1920x1080, 8.5MB
   mobile:
     "https://videos.pexels.com/video-files/14918326/14918326-hd_1280_720_24fps.mp4", // 1280x720, 4.4MB
-  poster: IMAGES.dubaiHero,
+  poster: IMAGES.dubai,
 };
 
 export interface Destination {
@@ -128,8 +132,8 @@ export const destinations: Destination[] = [
     blurb: "Discover Georgia with our special tours — Tbilisi's old town, Narikala Fortress views and warm Caucasus hospitality.",
     longBlurb:
       "Georgia is one of our three signature destinations. Start in Tbilisi, where cobbled old-town lanes meet the Narikala Fortress above the Mtkvari River, and let our team shape the rest of the journey around your dates and travel style.",
-    image: IMAGES.tbilisiHero,
-    imageAlt: "Tbilisi, Georgia — Narikala Fortress and old town rooftops",
+    image: IMAGES.gergeti,
+    imageAlt: "Gergeti Trinity Church beneath snow-capped Caucasus peaks, Georgia",
     highlights: ["Tbilisi package from 1,200 AED", "Solo, family and group travel", "Customised itineraries on enquiry", "24/7 support throughout your trip"],
   },
 ];
@@ -147,6 +151,11 @@ export interface TourPackage {
   imageAlt: string;
   inclusions: string[];
   exclusions: string[];
+  /** Concept card naming/copy (real title/summary kept for detail pages). */
+  displayTitle: string;
+  displaySummary: string;
+  /** Honest duration badge: only Baku publishes a fixed duration. */
+  durationBadge: string;
   itinerary?: { day: string; title: string }[];
   itineraryNote?: string;
   /** Standardised comparison fields — honest values only, never invented. */
@@ -200,6 +209,9 @@ export const packages: TourPackage[] = [
     priceAed: 1100,
     wasPriceAed: 1200,
     durationLabel: "4 days",
+    displayTitle: "Azerbaijan Getaway",
+    displaySummary: "Discover Baku's modern charm, rich culture and stunning landscapes.",
+    durationBadge: "4 Days · 3 Nights",
     summary:
       "Baku city tour, a Gabala or Shahdag mountain day, Apsheron & Gobustan — flights, hotel with breakfast, transfers and a driver-cum-guide included.",
     image: IMAGES.bakuHero,
@@ -229,10 +241,13 @@ export const packages: TourPackage[] = [
     city: "Tbilisi",
     priceAed: 1200,
     durationLabel: "Customised",
+    displayTitle: "Georgia Explorer",
+    displaySummary: "Experience Georgia's mountains, history and warm hospitality.",
+    durationBadge: "Personalised duration",
     summary:
       "Tbilisi and beyond, shaped around your dates — old town, Narikala views and Caucasus hospitality with our team planning every step.",
-    image: IMAGES.tbilisiHero,
-    imageAlt: "Tbilisi old town and Narikala Fortress, Georgia",
+    image: IMAGES.gergeti,
+    imageAlt: "Gergeti Trinity Church and Caucasus mountains, Georgia",
     inclusions: ["Customised planning with our travel team", "Solo, family or group arrangements", "24/7 support during your trip"],
     exclusions: ["Confirmed with your personalised quote"],
     itineraryNote:
@@ -246,10 +261,13 @@ export const packages: TourPackage[] = [
     city: "Dubai & Abu Dhabi",
     priceAed: 666,
     durationLabel: "Customised",
+    displayTitle: "Dubai & Abu Dhabi",
+    displaySummary: "The perfect mix of modern marvels, cultural icons and world-class experiences.",
+    durationBadge: "Personalised duration",
     summary:
       "The Emirates' two great cities in one trip, run by our Dubai home team — landmarks, attractions and Abu Dhabi highlights, stress-free.",
-    image: IMAGES.dubaiHero,
-    imageAlt: "Dubai skyline and Burj Khalifa, UAE",
+    image: IMAGES.abuDhabiHero,
+    imageAlt: "Sheikh Zayed Grand Mosque, Abu Dhabi, UAE",
     inclusions: ["Customised planning with our Dubai team", "Solo, family or group arrangements", "24/7 support during your trip"],
     exclusions: ["Confirmed with your personalised quote"],
     itineraryNote:
@@ -297,6 +315,86 @@ export const activities: Activity[] = [
     image: IMAGES.atlantis,
     imageAlt: "Atlantis The Palm resort and Aquaventure Waterpark, Dubai",
     details: activityDetails,
+  },
+];
+
+/**
+ * The four showcase destinations in the concept design (Dubai and Abu
+ * Dhabi are separate cards across three destination groups). Abu Dhabi
+ * has no standalone destination page — it explores into the real
+ * Dubai & Abu Dhabi package. Highlight icons are mapped in components.
+ */
+export interface ShowcaseDestination {
+  id: string;
+  name: string;
+  group: "UAE" | "Azerbaijan" | "Georgia";
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  highlights: { icon: string; label: string }[];
+}
+
+export const showcaseDestinations: ShowcaseDestination[] = [
+  {
+    id: "dubai",
+    name: "Dubai",
+    group: "UAE",
+    description:
+      "A world of iconic landmarks, luxury shopping, family attractions and unforgettable experiences.",
+    image: IMAGES.dubaiFountain,
+    imageAlt: "Dubai Fountain and Burj Khalifa at night",
+    href: "/destinations/dubai",
+    highlights: [
+      { icon: "landmark", label: "Iconic Landmarks" },
+      { icon: "shopping", label: "World-class Shopping" },
+      { icon: "beach", label: "Beaches & Resorts" },
+    ],
+  },
+  {
+    id: "abu-dhabi",
+    name: "Abu Dhabi",
+    group: "UAE",
+    description:
+      "A perfect blend of rich heritage, stunning architecture and modern attractions.",
+    image: IMAGES.abuDhabiHero,
+    imageAlt: "Sheikh Zayed Grand Mosque, Abu Dhabi",
+    href: "/packages/dubai-and-abu-dhabi",
+    highlights: [
+      { icon: "culture", label: "Cultural Sites" },
+      { icon: "sparkles", label: "Theme Parks" },
+      { icon: "beach", label: "Beaches" },
+    ],
+  },
+  {
+    id: "azerbaijan",
+    name: "Azerbaijan",
+    group: "Azerbaijan",
+    description:
+      "A land of modern cities, rich culture and breathtaking natural beauty.",
+    image: IMAGES.bakuHero,
+    imageAlt: "Baku Flame Towers, Azerbaijan",
+    href: "/destinations/azerbaijan",
+    highlights: [
+      { icon: "city", label: "City Life" },
+      { icon: "nature", label: "Nature" },
+      { icon: "heritage", label: "Heritage" },
+    ],
+  },
+  {
+    id: "georgia",
+    name: "Georgia",
+    group: "Georgia",
+    description:
+      "Discover picturesque mountains, historic towns and world-famous hospitality.",
+    image: IMAGES.gergeti,
+    imageAlt: "Gergeti Trinity Church beneath Caucasus peaks, Georgia",
+    href: "/destinations/georgia",
+    highlights: [
+      { icon: "mountain", label: "Mountains" },
+      { icon: "culture", label: "Culture" },
+      { icon: "heart", label: "Hospitality" },
+    ],
   },
 ];
 

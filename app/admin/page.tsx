@@ -10,7 +10,7 @@ import type { Enquiry, EnquiryStatus } from "@/lib/store";
 
 const STATUSES: EnquiryStatus[] = ["new", "contacted", "closed"];
 const statusStyles: Record<EnquiryStatus, string> = {
-  new: "bg-accent text-white",
+  new: "bg-accent text-[#04240f] font-bold",
   contacted: "bg-gold/25 text-ink",
   closed: "bg-surface2 text-muted",
 };
@@ -93,7 +93,7 @@ export default function AdminPage() {
           <span className="h-px w-10 bg-accent" aria-hidden /> Admin
         </p>
         <h1 className="mt-4 font-display text-5xl text-ink">
-          Enquiries <em className="text-gradient not-italic">inbox</em>
+          Enquiries <em className="text-gradient">inbox</em>
         </h1>
       </Reveal>
 
@@ -127,7 +127,7 @@ export default function AdminPage() {
             autoComplete="current-password"
           />
           {error && <p role="alert" className="mt-4 rounded-2xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600">{error}</p>}
-          <button type="submit" className="mt-6 w-full rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95">
+          <button type="submit" className="mt-6 w-full liquid-glass liquid-green min-h-[52px] rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.02] active:scale-95">
             Unlock inbox
           </button>
         </motion.form>
@@ -140,7 +140,7 @@ export default function AdminPage() {
                 onClick={() => setFilter(s)}
                 aria-pressed={filter === s}
                 className={`min-h-[44px] rounded-full px-4 py-2.5 text-sm font-semibold capitalize transition-all active:scale-95 ${
-                  filter === s ? "bg-accent text-white shadow-lg" : "border border-line bg-surface text-ink hover:border-accent"
+                  filter === s ? "bg-accent text-[#04240f] font-bold shadow-lg" : "glass text-ink hover:text-accent-strong"
                 }`}
               >
                 {s} · {counts[s]}

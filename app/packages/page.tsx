@@ -20,9 +20,10 @@ export default async function PackagesPage({
     <>
       <PageHero
         eyebrow="Popular packages"
-        title="Journeys worth"
-        accent="packing for."
-        text="Filter by destination and budget. Every package can be private or group — and every price here is the real published price."
+        breadcrumb="Packages"
+        title="Extraordinary journeys,"
+        accent="thoughtfully curated."
+        text="Explore unforgettable escapes across Dubai, Abu Dhabi, Azerbaijan and Georgia. Find a journey that fits your interests, schedule and travel style."
         image={IMAGES.bakuHero}
         imageAlt="Baku, Azerbaijan — Flame Towers above the Caspian Sea"
       />
@@ -50,7 +51,7 @@ export default async function PackagesPage({
             text={PRICE_BASIS}
           />
           <Reveal className="mt-10">
-            <div className="overflow-x-auto rounded-[2rem] border border-line bg-surface">
+            <div className="glass overflow-x-auto rounded-[2rem]">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <caption className="sr-only">
                   Comparison of the three signature packages: duration, flight, hotel, transfers, visa, meals and cancellation
@@ -60,7 +61,7 @@ export default async function PackagesPage({
                     <th scope="col" className="px-6 py-4 font-semibold text-muted">Field</th>
                     {packages.map((p) => (
                       <th key={p.slug} scope="col" className="px-6 py-4">
-                        <span className="block font-display text-lg text-ink">{p.title}</span>
+                        <span className="block font-display text-lg font-semibold text-ink">{p.displayTitle}</span>
                         <span className="text-xs font-semibold text-muted">from {formatAed(p.priceAed)}</span>
                       </th>
                     ))}

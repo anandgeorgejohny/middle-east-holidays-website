@@ -39,7 +39,7 @@ export function PackagesExplorer({
 
   const chip = (active: boolean) =>
     `min-h-[44px] rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-300 active:scale-95 ${
-      active ? "liquid-glass liquid-green" : "neu text-ink hover:text-accent-strong"
+      active ? "liquid-glass liquid-green font-bold" : "glass text-ink hover:text-accent-strong"
     }`;
 
   return (
@@ -64,7 +64,7 @@ export function PackagesExplorer({
             {b.label}
           </button>
         ))}
-        <label className="ml-auto flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-base sm:text-sm font-semibold text-ink">
+        <label className="glass ml-auto flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2.5 text-base sm:text-sm font-semibold text-ink">
           <ArrowUpDown size={15} className="text-accent" />
           <span className="sr-only">Sort packages</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="cursor-pointer bg-transparent focus:outline-none">
@@ -123,7 +123,7 @@ export function PackagesExplorer({
             ...(travellers ? { travellers } : {}),
             ...(maxPrice ? { budget: `Up to ${Number(maxPrice).toLocaleString()} AED` } : {}),
           }).toString()}`}
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-95"
+          className="liquid-glass liquid-green mt-4 inline-flex min-h-[44px] items-center rounded-full px-5 py-2.5 text-sm font-bold transition-transform hover:scale-[1.03] active:scale-95"
         >
           Enquire with these preferences
         </Link>
@@ -147,7 +147,7 @@ export function PackagesExplorer({
       </motion.div>
 
       {results.length === 0 && (
-        <div className="mt-10 rounded-[2rem] border border-dashed border-line bg-surface p-12 text-center">
+        <div className="glass mt-10 rounded-[2rem] p-12 text-center">
           <Compass size={40} className="mx-auto text-accent" />
           <h3 className="mt-4 font-display text-2xl text-ink">No package matches — yet.</h3>
           <p className="mx-auto mt-2 max-w-md text-muted">
@@ -156,7 +156,7 @@ export function PackagesExplorer({
           </p>
           <button
             onClick={() => { setDestination(""); setMaxPrice(""); setDate(""); setTravellers(""); }}
-            className="mt-6 rounded-full bg-accent px-6 py-3 font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95"
+            className="liquid-glass liquid-green mt-6 min-h-[48px] rounded-full px-6 py-3 font-bold transition-transform hover:scale-[1.04] active:scale-95"
           >
             Clear filters
           </button>

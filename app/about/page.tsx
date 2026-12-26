@@ -20,6 +20,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow={`About us · Since ${SITE.established}`}
+        breadcrumb="About"
         title="Seasoned travellers,"
         accent="planning for you."
         text="Our success stems from a passion for travel and a commitment to understanding our clients' needs — solo, family and group."
@@ -50,12 +51,12 @@ export default function AboutPage() {
                 plus a skilled team means your journey is planned by people who have walked it.
               </p>
             </div>
-            <Link href="/contact" className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95">
+            <Link href="/contact" className="group mt-8 inline-flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.04] active:scale-95">
               Start planning with us <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
           <Reveal delay={0.15}>
-            <div className="zoom-img relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <div className="zoom-img emerald-edge relative aspect-[4/5] overflow-hidden rounded-[2rem]">
               <Image src={IMAGES.dubai} alt="Dubai skyline and Burj Khalifa, UAE" fill quality={85} sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
               <span className="glass-dark absolute bottom-5 left-5 rounded-full px-4 py-2 text-sm font-semibold text-white">
                 {SITE.legalName} · Deira, Dubai
@@ -64,7 +65,7 @@ export default function AboutPage() {
           </Reveal>
         </div>
 
-        <div className="mt-20 grid grid-cols-2 gap-8 rounded-[2rem] border border-line bg-base2 px-6 py-12 lg:grid-cols-4">
+        <div className="glass mt-20 grid grid-cols-2 gap-8 rounded-[2rem] px-6 py-12 lg:grid-cols-4">
           {honestStats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.1} className="text-center">
               <p className="font-display text-5xl text-ink"><Counter value={stat.value} suffix={stat.suffix} /></p>
@@ -73,7 +74,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-20">
+        <div id="why" className="mt-20 scroll-mt-28">
           <SectionHeading eyebrow="What makes us different" title="The Middle East Holidays" accent="promise." align="center" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {differentiators.map((d, i) => {
@@ -81,7 +82,7 @@ export default function AboutPage() {
               return (
                 <Reveal key={d.title} delay={i * 0.12}>
                   <article className="lift group h-full rounded-[1.75rem] border border-line bg-surface p-8">
-                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-all duration-500 group-hover:-rotate-6 group-hover:bg-accent group-hover:text-white">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-all duration-500 group-hover:-rotate-6 group-hover:bg-accent group-hover:text-[#04240f]">
                       <Icon size={26} />
                     </span>
                     <h3 className="mt-5 font-display text-2xl text-ink">{d.title}</h3>

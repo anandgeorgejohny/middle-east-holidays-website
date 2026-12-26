@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Instrument_Sans, Manrope } from "next/font/google";
 import { Header, Footer, MobileCta } from "@/components/shell";
 import { CursorMount } from "@/components/cursor-mount";
 import { SITE } from "@/lib/data";
 import "./globals.css";
 
-const fraunces = Fraunces({
+/* Concept typography: Instrument Sans headings + Manrope body. */
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-instrument",
   display: "swap",
-  axes: ["opsz", "SOFT", "WONK"],
 });
 
-const outfit = Outfit({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -50,17 +50,18 @@ export const viewport: Viewport = {
   viewportFit: "cover", // enables env(safe-area-inset-*) for the mobile CTA
 };
 
-/* No-flash theme init: saved choice wins, else system preference. */
-const themeScript = `(function(){try{var t=localStorage.getItem('mett-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
+/* No-flash theme init: dark charcoal/emerald is the concept default;
+   a stored preference always wins over the default. */
+const themeScript = `(function(){try{var t=localStorage.getItem('mett-theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${fraunces.variable} ${outfit.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${instrument.variable} ${manrope.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-base font-sans text-ink">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-[#04240f]">
           Skip to content
         </a>
         <Header />

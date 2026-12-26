@@ -142,14 +142,14 @@ export function AnimatedCursor() {
             width: expanded ? 76 : hovering ? 44 : 32,
             height: expanded ? 76 : hovering ? 44 : 32,
             opacity: visible ? 1 : 0,
-            backgroundColor: expanded ? "rgba(24,164,75,0.92)" : "rgba(24,164,75,0.08)",
+            backgroundColor: expanded ? "rgba(47,230,115,0.94)" : "rgba(47,230,115,0.10)",
           }}
           transition={{ type: "spring", stiffness: 320, damping: 26 }}
           className="flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/70 shadow-lg backdrop-blur-[2px]"
           style={{ translateX: "-50%", translateY: "-50%" }}
         >
           {label && (
-            <span className="px-1 text-center text-[11px] font-bold uppercase tracking-wider text-white">
+            <span className="px-1 text-center text-[11px] font-bold uppercase tracking-wider text-[#04240f]">
               {label}
             </span>
           )}

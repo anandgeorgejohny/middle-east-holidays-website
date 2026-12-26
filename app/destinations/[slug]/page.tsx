@@ -52,19 +52,19 @@ export default async function DestinationPage({
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <h2 className="font-display text-4xl leading-tight text-ink">
-              Discover {dest.country} <em className="text-gradient not-italic">with our special tours</em>
+              Discover {dest.country} <em className="text-gradient">with our special tours</em>
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">{dest.longBlurb}</p>
             <Link
               href={`/contact?destination=${encodeURIComponent(dest.country)}`}
-              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition-transform hover:scale-[1.04] active:scale-95"
+              className="group mt-8 inline-flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.04] active:scale-95"
             >
               Plan my {dest.country} trip
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
           <Reveal delay={0.15}>
-            <div className="rounded-[2rem] border border-line bg-surface p-7">
+            <div className="glass rounded-[2rem] p-7">
               <h3 className="font-display text-2xl text-ink">Highlights</h3>
               <ul className="mt-4 space-y-3">
                 {dest.highlights.map((h) => (

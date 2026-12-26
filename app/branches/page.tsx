@@ -17,6 +17,7 @@ export default function BranchesPage() {
     <>
       <PageHero
         eyebrow="Middle East branches"
+        breadcrumb="Branches"
         title="Close to you,"
         accent="wherever you are."
         text="Ten branches across the UAE, India, Sri Lanka and the Philippines — walk in, call, or message us on WhatsApp."
@@ -34,7 +35,7 @@ export default function BranchesPage() {
                     <Building2 size={22} />
                   </span>
                   {branch.isHQ && (
-                    <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Head office</span>
+                    <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#04240f]">Head office</span>
                   )}
                 </div>
                 <h3 className="mt-4 font-display text-2xl text-ink">{branch.name}</h3>
@@ -66,7 +67,7 @@ export default function BranchesPage() {
         </div>
 
         <Reveal className="mt-14">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-line bg-surface p-8 sm:p-10">
+          <div className="glass flex flex-wrap items-center justify-between gap-6 rounded-[2rem] p-8 sm:p-10">
             <div>
               <h2 className="font-display text-3xl text-ink">Prefer WhatsApp?</h2>
               <p className="mt-2 max-w-lg text-muted">Message our Dubai team at {SITE.hq.whatsappDisplay} — we reply personally, 24/7.</p>
