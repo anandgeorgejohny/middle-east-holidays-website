@@ -18,8 +18,8 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Trust strip + glass stats bar (concept, under the search bar) */}
-      <section className="mx-auto max-w-7xl px-5 pt-12">
+      {/* Trust strip + muted stats (under the search bar) */}
+      <section className="container-x pt-12">
         <TrustStrip />
         <div className="mt-10">
           <StatsBar />
@@ -27,35 +27,35 @@ export default function HomePage() {
       </section>
 
       {/* Top destinations — featured card + side stack */}
-      <section id="destinations" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-20">
+      <section id="destinations" className="container-x section-pad scroll-mt-24">
         <TopDestinations />
       </section>
 
-      {/* Popular packages — photographic concept cards */}
-      <section className="mx-auto max-w-7xl px-5 pb-20">
+      {/* Popular packages */}
+      <section className="container-x section-pad !pt-0">
         <PopularPackages />
       </section>
 
       <Marquee />
 
       {/* Four pillars */}
-      <section className="mx-auto max-w-7xl px-5 py-20">
+      <section className="container-x section-pad ">
         <SectionHeading
           eyebrow="Why travel with us"
           title="Exploring,"
           accent="made effortless."
           text="Nearly half a million attractions, hotels & more — with a team that has planned journeys from Dubai since 1996."
         />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar, i) => {
             const Icon = pillarIcons[i];
             return (
-              <Reveal key={pillar.title} delay={i * 0.1}>
-                <article className="lift neu group h-full rounded-[1.75rem] p-7">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-all duration-500 group-hover:-rotate-6 group-hover:bg-accent group-hover:text-[#04240f]">
+              <Reveal key={pillar.title} delay={i * 0.08}>
+                <article className="tile group h-full p-7">
+                  <span className="grid h-14 w-14 place-items-center rounded-[10px] bg-accent-soft text-accent-strong transition-colors duration-300 group-hover:bg-accent group-hover:text-[#0f1215]">
                     <Icon size={26} strokeWidth={1.7} />
                   </span>
-                  <h3 className="mt-5 font-display text-2xl font-semibold leading-tight text-ink">{pillar.title}</h3>
+                  <h3 className="mt-5 font-display text-2xl font-bold leading-tight text-ink">{pillar.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{pillar.text}</p>
                 </article>
               </Reveal>
@@ -65,7 +65,7 @@ export default function HomePage() {
       </section>
 
       {/* Activities */}
-      <section className="mx-auto max-w-7xl px-5 pb-20">
+      <section className="container-x section-pad !pt-0">
         <SectionHeading
           eyebrow="Popular activities"
           title="Dubai days,"
@@ -82,26 +82,26 @@ export default function HomePage() {
       {/* Why us / differentiators over imagery */}
       <section className="relative overflow-hidden">
         <Image src={IMAGES.desert} alt="Golden desert dunes near Dubai at sunset" fill quality={85} sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04120b]/85 via-[#04120b]/60 to-[#04120b]/30" aria-hidden />
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[var(--bg)] to-transparent" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--bg)] to-transparent" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 py-24">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0f1215]/85 via-[#0f1215]/60 to-[#0f1215]/35" aria-hidden />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[var(--color-bg)] to-transparent" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--color-bg)] to-transparent" aria-hidden />
+        <div className="container-x relative py-16 lg:py-24">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#2fe673]">
+            <p className="eyebrow !text-white/85">
               What makes us different
             </p>
-            <h2 className="mt-4 max-w-2xl font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              An angel team, <em className="text-[#2fe673]">wherever you roam.</em>
+            <h2 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
+              An angel team, wherever you roam.
             </h2>
           </Reveal>
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {differentiators.map((d, i) => {
               const Icon = diffIcons[i];
               return (
-                <Reveal key={d.title} delay={i * 0.12}>
-                  <article className="glass-dark h-full rounded-[1.75rem] p-7 text-white">
-                    <Icon size={28} strokeWidth={1.6} className="text-[#2fe673]" />
-                    <h3 className="mt-4 font-display text-2xl font-semibold">{d.title}</h3>
+                <Reveal key={d.title} delay={i * 0.08}>
+                  <article className="h-full rounded-[14px] border border-white/12 bg-[#171b20]/92 rounded-[14px] p-7 text-white">
+                    <Icon size={28} strokeWidth={1.6} className="text-accent" />
+                    <h3 className="mt-4 font-display text-2xl font-bold">{d.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-white/80">{d.text}</p>
                   </article>
                 </Reveal>
@@ -112,20 +112,20 @@ export default function HomePage() {
       </section>
 
       {/* Branches teaser */}
-      <section className="mx-auto max-w-7xl px-5 py-20">
+      <section className="container-x section-pad ">
         <Reveal>
-          <div className="glass overflow-hidden rounded-[2rem] p-8 sm:p-10">
+          <div className="card overflow-hidden rounded-[14px] p-8 sm:p-10">
             <div className="flex flex-wrap items-center justify-between gap-6">
               <div className="max-w-xl">
-                <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-                  One team, <em className="text-gradient">ten branches.</em>
+                <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
+                  One team, ten branches.
                 </h2>
                 <p className="mt-3 leading-relaxed text-muted">
                   From our Deira, Dubai headquarters to {branches.slice(1).map((b) => b.city.split(",")[0]).join(", ")} —
                   walk in, call, or message us. We speak your language of travel.
                 </p>
               </div>
-              <Link href="/branches" className="liquid-glass liquid-green group flex min-h-[52px] items-center gap-2 rounded-full px-6 py-3.5 font-bold">
+              <Link href="/branches" className="btn-primary flex min-h-[52px] items-center gap-2 px-6 py-3.5 font-bold">
                 Find your branch <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -134,12 +134,12 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-20">
+      <section id="faq" className="container-x section-pad scroll-mt-24">
         <Faq />
       </section>
 
       {/* Enquiry */}
-      <section id="enquire" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-8">
+      <section id="enquire" className="container-x section-pad scroll-mt-24">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div className="lg:sticky lg:top-32">
             <SectionHeading
@@ -148,10 +148,10 @@ export default function HomePage() {
               accent="your heart points."
               text={`Share a few details and our ${SITE.legalName} team will craft your trip — or reach us instantly on WhatsApp at ${SITE.hq.whatsappDisplay}.`}
             />
-            <Reveal delay={0.2} className="mt-8 hidden overflow-hidden rounded-[2rem] lg:block">
-              <div className="zoom-img emerald-edge relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+            <Reveal delay={0.2} className="mt-8 hidden overflow-hidden rounded-[14px] lg:block">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[14px]">
                 <Image src={IMAGES.dubaiFountain} alt="Dubai Fountain and Burj Khalifa at night" fill quality={85} sizes="(max-width:1024px) 100vw, 40vw" className="object-cover" />
-                <span className="glass-dark absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-semibold text-white">
+                <span className="tag absolute bottom-4 left-4">
                   Dubai · our home since {SITE.established}
                 </span>
               </div>

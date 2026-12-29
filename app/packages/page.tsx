@@ -27,7 +27,7 @@ export default async function PackagesPage({
         image={IMAGES.bakuHero}
         imageAlt="Baku, Azerbaijan — Flame Towers above the Caspian Sea"
       />
-      <section className="mx-auto max-w-7xl px-5 py-14">
+      <section className="container-x section-pad ">
         <SectionHeading
           eyebrow="All packages"
           title="Compare our"
@@ -51,7 +51,7 @@ export default async function PackagesPage({
             text={PRICE_BASIS}
           />
           <Reveal className="mt-10">
-            <div className="glass overflow-x-auto rounded-[2rem]">
+            <div className="card overflow-x-auto rounded-[14px]">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <caption className="sr-only">
                   Comparison of the three signature packages: duration, flight, hotel, transfers, visa, meals and cancellation
@@ -61,7 +61,7 @@ export default async function PackagesPage({
                     <th scope="col" className="px-6 py-4 font-semibold text-muted">Field</th>
                     {packages.map((p) => (
                       <th key={p.slug} scope="col" className="px-6 py-4">
-                        <span className="block font-display text-lg font-semibold text-ink">{p.displayTitle}</span>
+                        <span className="block font-display text-lg font-bold text-ink">{p.displayTitle}</span>
                         <span className="text-xs font-semibold text-muted">from {formatAed(p.priceAed)}</span>
                       </th>
                     ))}

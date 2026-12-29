@@ -1,16 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import {
   Lock, RefreshCw, LogOut, Inbox, Mail, Phone, MapPin, CalendarDays, Users, Loader2,
 } from "lucide-react";
-import { EASE, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 import type { Enquiry, EnquiryStatus } from "@/lib/store";
 
 const STATUSES: EnquiryStatus[] = ["new", "contacted", "closed"];
 const statusStyles: Record<EnquiryStatus, string> = {
-  new: "bg-accent text-[#04240f] font-bold",
+  new: "bg-accent text-[#0f1215] font-bold",
   contacted: "bg-gold/25 text-ink",
   closed: "bg-surface2 text-muted",
 };
@@ -87,28 +86,20 @@ export default function AdminPage() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-20 pt-36 sm:pt-44">
+    <section className="container-x section-pad">
       <Reveal>
-        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-accent-strong">
-          <span className="h-px w-10 bg-accent" aria-hidden /> Admin
-        </p>
-        <h1 className="mt-4 font-display text-5xl text-ink">
-          Enquiries <em className="text-gradient">inbox</em>
+        <p className="eyebrow">Admin</p>
+        <h1 className="mt-4 font-display text-5xl font-bold text-ink">
+          Enquiries inbox
         </h1>
       </Reveal>
 
       {!savedToken || state === "error" ? (
-        <motion.form
-          onSubmit={unlock}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="mx-auto mt-14 max-w-md rounded-[2rem] border border-line bg-surface p-8 shadow-xl"
-        >
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-strong">
+        <form onSubmit={unlock} className="card mx-auto mt-10 max-w-md p-8">
+          <span className="grid h-14 w-14 place-items-center rounded-[10px] bg-accent-soft text-accent-strong">
             <Lock size={26} />
           </span>
-          <h2 className="mt-5 font-display text-2xl text-ink">Enter admin token</h2>
+          <h2 className="mt-5 font-display text-2xl font-bold text-ink">Enter admin token</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             The token is the <code className="rounded bg-surface2 px-1.5 py-0.5">ADMIN_TOKEN</code> environment
             variable. It is kept only in this browser tab&apos;s session storage.
@@ -123,14 +114,14 @@ export default function AdminPage() {
             value={token}
             onChange={(e) => setToken(e.target.value)}
             placeholder="••••••••••••"
-            className="mt-1.5 w-full rounded-2xl border border-line bg-base px-4 py-3 text-ink focus:border-accent focus:outline-none"
+            className="input mt-1.5"
             autoComplete="current-password"
           />
-          {error && <p role="alert" className="mt-4 rounded-2xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600">{error}</p>}
-          <button type="submit" className="mt-6 w-full liquid-glass liquid-green min-h-[52px] rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.02] active:scale-95">
+          {error && <p role="alert" className="mt-4 rounded-[8px] border border-error/40 bg-error/10 px-4 py-3 text-sm font-medium text-ink">{error}</p>}
+          <button type="submit" className="mt-6 w-full btn-primary min-h-[52px] px-6 py-3.5 font-bold transition-transform">
             Unlock inbox
           </button>
-        </motion.form>
+        </form>
       ) : (
         <div className="mt-10">
           <div className="flex flex-wrap items-center gap-2">
@@ -139,9 +130,7 @@ export default function AdminPage() {
                 key={s}
                 onClick={() => setFilter(s)}
                 aria-pressed={filter === s}
-                className={`min-h-[44px] rounded-full px-4 py-2.5 text-sm font-semibold capitalize transition-all active:scale-95 ${
-                  filter === s ? "bg-accent text-[#04240f] font-bold shadow-lg" : "glass text-ink hover:text-accent-strong"
-                }`}
+                className="chip capitalize"
               >
                 {s} · {counts[s]}
               </button>
@@ -149,13 +138,13 @@ export default function AdminPage() {
             <span className="ml-auto flex gap-2">
               <button
                 onClick={() => savedToken && load(savedToken)}
-                className="flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] active:scale-95"
+                className="btn-secondary"
               >
                 {state === "loading" ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />} Refresh
               </button>
               <button
                 onClick={lock}
-                className="flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03] active:scale-95"
+                className="btn-secondary"
               >
                 <LogOut size={16} /> Lock
               </button>
@@ -167,9 +156,9 @@ export default function AdminPage() {
               <Loader2 size={20} className="animate-spin text-accent" /> Loading enquiries…
             </p>
           ) : visible.length === 0 ? (
-            <div className="mt-10 rounded-[2rem] border border-dashed border-line bg-surface p-14 text-center">
+            <div className="card mt-10 border-dashed p-14 text-center">
               <Inbox size={42} className="mx-auto text-accent" />
-              <h2 className="mt-4 font-display text-2xl text-ink">No {filter === "all" ? "" : filter} enquiries yet</h2>
+              <h2 className="mt-4 font-display text-2xl font-bold text-ink">No {filter === "all" ? "" : filter} enquiries yet</h2>
               <p className="mx-auto mt-2 max-w-md text-muted">
                 New website enquiries will appear here. Leads also arrive via the
                 WhatsApp handoff, so nothing is ever lost.
@@ -178,22 +167,16 @@ export default function AdminPage() {
           ) : (
             <div className="mt-8 space-y-4">
               {visible.map((enquiry, i) => (
-                <motion.article
-                  key={enquiry.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: Math.min(i, 8) * 0.05, ease: EASE }}
-                  className="rounded-[1.75rem] border border-line bg-surface p-5 sm:p-6"
-                >
+                <article key={enquiry.id} className="card p-5 sm:p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <h2 className="font-display text-2xl text-ink">{enquiry.name}</h2>
+                      <h2 className="font-display text-2xl font-bold text-ink">{enquiry.name}</h2>
                       <p className="mt-1 text-xs uppercase tracking-wider text-muted">
                         {new Date(enquiry.createdAt).toLocaleString()}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${statusStyles[enquiry.status]}`}>
+                      <span className={`rounded-[6px] px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${statusStyles[enquiry.status]}`}>
                         {enquiry.status}
                       </span>
                       <label className="sr-only" htmlFor={`status-${enquiry.id}`}>Change status for {enquiry.name}</label>
@@ -201,7 +184,7 @@ export default function AdminPage() {
                         id={`status-${enquiry.id}`}
                         value={enquiry.status}
                         onChange={(e) => changeStatus(enquiry.id, e.target.value as EnquiryStatus)}
-                        className="min-h-[44px] cursor-pointer rounded-full border border-line bg-base px-3 py-2 text-base sm:text-sm font-semibold capitalize text-ink focus:border-accent focus:outline-none"
+                        className="input !min-h-[44px] w-auto cursor-pointer capitalize"
                       >
                         {STATUSES.map((s) => (
                           <option key={s} value={s}>{s}</option>
@@ -220,9 +203,9 @@ export default function AdminPage() {
                     {enquiry.budget && <span>Budget: {enquiry.budget}</span>}
                   </div>
                   {enquiry.message && (
-                    <p className="mt-4 rounded-2xl bg-surface2 px-5 py-4 leading-relaxed text-muted">{enquiry.message}</p>
+                    <p className="mt-4 rounded-[10px] bg-surface2 px-5 py-4 leading-relaxed text-muted">{enquiry.message}</p>
                   )}
-                </motion.article>
+                </article>
               ))}
             </div>
           )}

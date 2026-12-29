@@ -1,22 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Manrope } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header, Footer, MobileCta } from "@/components/shell";
-import { CursorMount } from "@/components/cursor-mount";
 import { SITE } from "@/lib/data";
 import "./globals.css";
 
-/* Concept typography: Instrument Sans headings + Manrope body. */
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
+/* Typography (2026-12-29 note): Satoshi display (Fontshare, swap),
+   Inter body/UI, JetBrains Mono for prices/labels. */
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -50,25 +41,27 @@ export const viewport: Viewport = {
   viewportFit: "cover", // enables env(safe-area-inset-*) for the mobile CTA
 };
 
-/* No-flash theme init: dark charcoal/emerald is the concept default;
+/* No-flash theme init: dark is the default (2026-12-29 note);
    a stored preference always wins over the default. */
 const themeScript = `(function(){try{var t=localStorage.getItem('mett-theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${instrument.variable} ${manrope.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
       </head>
       <body className="bg-base font-sans text-ink">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-[#04240f]">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[9px] focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-[#0f1215]">
           Skip to content
         </a>
         <Header />
         <main id="main" className="pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] lg:pb-0">{children}</main>
         <Footer />
         <MobileCta />
-        <CursorMount />
         <div className="h-24 lg:hidden" style={{ height: "calc(env(safe-area-inset-bottom, 0px) + 5.5rem)" }} aria-hidden />
       </body>
     </html>

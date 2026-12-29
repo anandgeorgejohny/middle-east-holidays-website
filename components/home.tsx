@@ -1,157 +1,68 @@
 "use client";
 
+/**
+ * Homepage sections — restrained professional system (2026-12-29).
+ * Hero: full-bleed image + looping video (retained per correction,
+ * scrim-protected, pauses offscreen/hidden, poster on save-data /
+ * slow / reduced-motion), glass search module. No auto-rotation,
+ * no magnetic/cursor effects.
+ */
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight, ArrowLeft, CalendarDays, ChevronDown, Gem, Headphones, Play,
-  Plane, Search, ShieldCheck, Sparkles, Tag, Users, X,
+  ArrowRight, ArrowLeft, CalendarDays, ChevronDown, Gem, Headphones,
+  Plane, Search, ShieldCheck, Sparkles, Tag, Users,
 } from "lucide-react";
 import {
-  destinations, packages, formatAed, faqs, HERO_VIDEO, IMAGES,
+  destinations, packages, faqs, IMAGES, HERO_VIDEO,
   showcaseDestinations, honestStats, PRICE_BASIS,
 } from "@/lib/data";
-import { EASE, Reveal, SectionHeading, Counter, HighlightIcon } from "./ui";
-import { Magnetic } from "./materials";
-
-/* ------------------------------------------------------------------ */
-/* Hero — cinematic Dubai video, concept headline, glass search bar   */
-/* overlapping the hero's bottom edge.                                */
-/* ------------------------------------------------------------------ */
+import { Reveal, SectionHeading, Counter, HighlightIcon, PackageCard } from "./ui";
 
 export function Hero() {
-  const [watching, setWatching] = useState(false);
-  const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const parallaxY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : 110]);
-
-  useEffect(() => {
-    if (!watching) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setWatching(false);
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [watching]);
-
   return (
     <>
       <section className="relative" aria-label="Discover the Middle East">
         <div className="absolute inset-0 overflow-hidden">
-          <motion.div className="absolute inset-0" style={{ y: parallaxY }}>
-            <Image
-              src={IMAGES.dubaiFountain}
-              alt="Dubai Fountain and Burj Khalifa at night"
-              fill priority quality={90} sizes="100vw"
-              className="kenburns object-cover"
-            />
-            <HeroVideo />
-          </motion.div>
-          <div className="absolute inset-0" style={{ background: "var(--hero-overlay)" }} />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04120b]/75 via-[#04120b]/25 to-transparent" aria-hidden />
-          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[var(--bg)] via-[var(--bg)]/35 to-transparent" />
+          <Image
+            src={IMAGES.dubaiFountain}
+            alt="Dubai Fountain and Burj Khalifa at night"
+            fill priority quality={90} sizes="100vw"
+            className="hero-parallax object-cover"
+          />
+          <HeroVideo />
+          <div className="absolute inset-0" style={{ background: "var(--hero-scrim)" }} />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0f1215]/72 via-[#0f1215]/28 to-transparent" aria-hidden />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-32 pt-36 sm:pt-44">
-          <motion.p
-            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}
-            className="text-xs font-bold uppercase tracking-[0.38em] text-white/90"
-          >
-            Travel <span className="text-[#2fe673]">·</span> Explore <span className="text-[#2fe673]">·</span> Experience
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-            className="mt-5 font-display text-[2.9rem] font-semibold leading-[1.02] text-white min-[400px]:text-6xl sm:text-7xl lg:text-[5.4rem]"
-          >
-            Discover the
-            <span className="block italic text-[#2fe673]">Middle East</span>
-            Like Never Before
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/88 sm:text-lg"
-          >
+        <div className="container-x relative pb-28 pt-16 sm:pb-32 sm:pt-24">
+          <p className="eyebrow !text-white/85">Travel · Explore · Experience</p>
+          <h1 className="mt-4 max-w-3xl font-display text-[2.6rem] font-bold leading-[1.05] text-white min-[400px]:text-6xl lg:text-7xl">
+            Discover the Middle East like never before
+          </h1>
+          <p className="mt-5 max-w-xl leading-relaxed text-white/90 sm:text-lg">
             Extraordinary destinations, curated tours and unforgettable
-            experiences across the region.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <Magnetic>
-              <Link href="/destinations" className="liquid-glass liquid-green group flex min-h-[54px] items-center gap-2 rounded-full px-7 py-3.5 font-bold">
-                Explore Destinations
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <button
-                onClick={() => setWatching(true)}
-                className="group flex min-h-[54px] items-center gap-3 font-semibold text-white"
-                aria-haspopup="dialog"
-              >
-                <span className="glass-dark grid h-[54px] w-[54px] place-items-center rounded-full transition-transform duration-300 group-hover:scale-110">
-                  <Play size={19} className="ml-0.5 fill-white" />
-                </span>
-                Watch Experience
-              </button>
-            </Magnetic>
-          </motion.div>
+            experiences across the region — planned by a Dubai specialist
+            team since 1996.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/destinations" className="btn-primary min-h-[48px] !px-6">
+              Explore Destinations
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+            <Link href="/packages" className="btn-on-photo min-h-[48px] !px-6">
+              View Packages
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Transparent glass booking search bar overlapping hero bottom */}
-      <motion.div
-        initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
-        className="relative z-20 mx-auto -mt-20 max-w-7xl px-5"
-      >
+      {/* Glass search module overlapping the hero's bottom edge */}
+      <div className="container-x relative z-20 -mt-16 sm:-mt-14">
         <SearchBar />
-      </motion.div>
-
-      {/* Watch Experience — expanded hero film */}
-      <AnimatePresence>
-        {watching && (
-          <motion.div
-            role="dialog" aria-modal="true" aria-label="Dubai experience film"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm"
-            onClick={() => setWatching(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.94, y: 24 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 12 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="emerald-edge relative w-full max-w-5xl overflow-hidden rounded-[1.75rem] bg-black"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <video
-                autoPlay muted loop playsInline controls
-                poster={HERO_VIDEO.poster}
-                className="aspect-video w-full object-cover"
-              >
-                <source src={HERO_VIDEO.mobile} media="(max-width: 768px)" type="video/mp4" />
-                <source src={HERO_VIDEO.desktop} type="video/mp4" />
-              </video>
-              <button
-                onClick={() => setWatching(false)}
-                aria-label="Close film"
-                className="glass-dark absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full text-white transition-transform hover:scale-105 active:scale-95"
-              >
-                <X size={19} />
-              </button>
-              <p className="absolute bottom-4 left-5 text-sm font-semibold text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]">
-                Downtown Dubai at dusk — our home since 1996
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
     </>
   );
 }
@@ -176,77 +87,79 @@ export function SearchBar() {
   }
 
   const field =
-    "flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-full px-5 py-3 transition-colors hover:bg-white/10 focus-within:bg-white/10";
-  const label = "block text-[11px] font-bold uppercase tracking-[0.16em] text-white/65";
-  const input = "w-full min-w-0 bg-transparent text-base font-semibold text-white focus:outline-none md:text-[15px] [color-scheme:dark]";
+    "flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-[8px] px-4 py-2.5 transition-colors hover:bg-white/5 focus-within:bg-white/5";
+  const label = "block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70";
+  const input =
+    "w-full min-w-0 bg-transparent text-base font-medium text-white focus:outline-none md:text-[15px] [color-scheme:dark]";
 
   return (
     <div data-cta-hide>
-    <form onSubmit={submit} className="glass-dark flex flex-col gap-1 rounded-[2rem] p-2 md:flex-row md:items-center md:rounded-full" aria-label="Search journeys">
-      <label className={field}>
-        <Plane size={20} className="shrink-0 text-[#2fe673]" strokeWidth={1.7} />
-        <span className="min-w-0 flex-1">
-          <span className={label}>Destination</span>
-          <select value={destination} onChange={(e) => setDestination(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Destination">
-            <option value="">Where to go?</option>
-            {destinations.map((d) => (
-              <option key={d.slug} value={d.slug}>{d.country} — {d.city}</option>
-            ))}
-          </select>
-        </span>
-        <ChevronDown size={15} className="shrink-0 text-white/60" aria-hidden />
-      </label>
-      <span className="hidden h-10 w-px bg-white/15 md:block" aria-hidden />
-      <label className={field}>
-        <CalendarDays size={20} className="shrink-0 text-[#2fe673]" strokeWidth={1.7} />
-        <span className="min-w-0 flex-1">
-          <span className={label}>Dates · preference</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={input} aria-label="Preferred travel date" />
-        </span>
-      </label>
-      <span className="hidden h-10 w-px bg-white/15 md:block" aria-hidden />
-      <label className={field}>
-        <Users size={20} className="shrink-0 text-[#2fe673]" strokeWidth={1.7} />
-        <span className="min-w-0 flex-1">
-          <span className={label}>Travelers · preference</span>
-          <select value={travellers} onChange={(e) => setTravellers(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Preferred number of travellers">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <option key={n} value={n}>{n} {n === 1 ? "Traveler" : "Travelers"}</option>
-            ))}
-            <option value="7">7+ group</option>
-          </select>
-        </span>
-        <ChevronDown size={15} className="shrink-0 text-white/60" aria-hidden />
-      </label>
-      <span className="hidden h-10 w-px bg-white/15 md:block" aria-hidden />
-      <label className={field}>
-        <Tag size={20} className="shrink-0 text-[#2fe673]" strokeWidth={1.7} />
-        <span className="min-w-0 flex-1">
-          <span className={label}>Budget</span>
-          <select value={budget} onChange={(e) => setBudget(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Budget">
-            <option value="">Any budget</option>
-            <option value="700">Up to 700 AED</option>
-            <option value="1100">Up to 1,100 AED</option>
-            <option value="1200">Up to 1,200 AED</option>
-          </select>
-        </span>
-        <ChevronDown size={15} className="shrink-0 text-white/60" aria-hidden />
-      </label>
-      <button type="submit" className="liquid-glass liquid-green flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-full px-7 py-4 font-bold">
-        <Search size={18} /> Search Journeys
-      </button>
-    </form>
-    <p className="mt-3 text-center text-xs font-medium text-muted">
-      Date and travellers are preferences — availability is confirmed on enquiry, not live-filtered here.
-    </p>
+      <form
+        onSubmit={submit}
+        className="glass search-glass flex flex-col gap-1 rounded-[14px] p-2 md:flex-row md:items-center"
+        aria-label="Search journeys"
+      >
+        <label className={field}>
+          <Plane size={19} className="shrink-0 text-white/75" strokeWidth={1.7} aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className={label}>Destination</span>
+            <select value={destination} onChange={(e) => setDestination(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Destination">
+              <option value="">Where to go?</option>
+              {destinations.map((d) => (
+                <option key={d.slug} value={d.slug}>{d.country} — {d.city}</option>
+              ))}
+            </select>
+          </span>
+          <ChevronDown size={15} className="shrink-0 text-white/60" aria-hidden />
+        </label>
+        <span className="hidden h-10 w-px bg-white/12 md:block" aria-hidden />
+        <label className={field}>
+          <CalendarDays size={19} className="shrink-0 text-white/75" strokeWidth={1.7} aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className={label}>Dates · preference</span>
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={input} aria-label="Preferred travel date" />
+          </span>
+        </label>
+        <span className="hidden h-10 w-px bg-white/12 md:block" aria-hidden />
+        <label className={field}>
+          <Users size={19} className="shrink-0 text-white/75" strokeWidth={1.7} aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className={label}>Travellers · preference</span>
+            <select value={travellers} onChange={(e) => setTravellers(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Preferred number of travellers">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <option key={n} value={n}>{n} {n === 1 ? "Traveller" : "Travellers"}</option>
+              ))}
+              <option value="7">7+ group</option>
+            </select>
+          </span>
+          <ChevronDown size={15} className="shrink-0 text-white/60" aria-hidden />
+        </label>
+        <span className="hidden h-10 w-px bg-white/12 md:block" aria-hidden />
+        <label className={field}>
+          <Tag size={19} className="shrink-0 text-white/75" strokeWidth={1.7} aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className={label}>Budget</span>
+            <select value={budget} onChange={(e) => setBudget(e.target.value)} className={`${input} cursor-pointer appearance-none`} aria-label="Budget">
+              <option value="">Any budget</option>
+              <option value="700">Up to 700 AED</option>
+              <option value="1100">Up to 1,100 AED</option>
+              <option value="1200">Up to 1,200 AED</option>
+            </select>
+          </span>
+          <ChevronDown size={15} className="shrink-0 text-white/60" aria-hidden />
+        </label>
+        <button type="submit" className="btn-primary min-h-[52px] shrink-0 !px-6">
+          <Search size={17} aria-hidden /> Search Journeys
+        </button>
+      </form>
+      <p className="mt-3 text-center text-xs text-muted">
+        Date and travellers are preferences — availability is confirmed on enquiry, not live-filtered here.
+      </p>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Trust strip + glass stats bar (concept, under the search bar)      */
-/* ------------------------------------------------------------------ */
-
+/* Trust + stats: muted, low visual weight */
 export function TrustStrip() {
   const items = [
     { icon: Sparkles, title: "Curated Experiences", text: "Handpicked for you" },
@@ -258,10 +171,10 @@ export function TrustStrip() {
     <div className="grid grid-cols-1 gap-y-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
       {items.map((item, i) => (
         <Reveal key={item.title} delay={i * 0.08} className={i > 0 ? "lg:border-l lg:border-line" : ""}>
-          <div className="flex items-start gap-3.5 px-1 lg:justify-center lg:px-5">
-            <item.icon size={27} strokeWidth={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+          <div className="flex items-start gap-3 px-1 lg:px-6">
+            <item.icon size={22} strokeWidth={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden />
             <span>
-              <span className="block font-display text-[17px] font-semibold text-ink">{item.title}</span>
+              <span className="block text-[15px] font-semibold text-ink">{item.title}</span>
               <span className="mt-0.5 block text-sm text-muted">{item.text}</span>
             </span>
           </div>
@@ -274,223 +187,121 @@ export function TrustStrip() {
 export function StatsBar() {
   return (
     <Reveal>
-      <div className="glass relative overflow-hidden rounded-[2rem] px-6 py-9 sm:px-10">
-        <span className="pointer-events-none absolute inset-x-16 bottom-0 h-px bg-gradient-to-r from-transparent via-[#2fe673] to-transparent shadow-[0_0_18px_2px_rgba(47,230,115,0.7)]" aria-hidden />
-        <dl className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
-          {honestStats.map((stat, i) => (
-            <div key={stat.label} className={`text-center ${i > 0 ? "lg:border-l lg:border-line" : ""}`}>
-              <dd className="font-display text-5xl font-semibold text-ink sm:text-6xl">
-                <Counter value={stat.value} suffix={stat.suffix} />
-              </dd>
-              <dt className="mt-2 text-[11px] font-bold uppercase tracking-[0.24em] text-muted">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <dl className="grid grid-cols-2 gap-y-8 border-y border-line py-8 lg:grid-cols-4">
+        {honestStats.map((stat, i) => (
+          <div key={stat.label} className={`text-center ${i > 0 ? "lg:border-l lg:border-line" : ""}`}>
+            <dd className="font-display text-4xl font-bold text-ink sm:text-5xl">
+              <Counter value={stat.value} suffix={stat.suffix} />
+            </dd>
+            <dt className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{stat.label}</dt>
+          </div>
+        ))}
+      </dl>
     </Reveal>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Top Destinations — featured card + side stack (concept). Clicking  */
-/* a side card swaps the featured destination; auto-rotates every 7s, */
-/* pausing on hover / focus / touch.                                  */
-/* ------------------------------------------------------------------ */
-
+/* Top Destinations — manual tab/list + featured panel, no auto-rotate */
 const HOME_ORDER = ["dubai", "azerbaijan", "georgia", "abu-dhabi"];
 const homeShowcase = HOME_ORDER.map((id) => showcaseDestinations.find((d) => d.id === id)!);
 
 export function TopDestinations() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
   const featured = homeShowcase[active];
-  const others = homeShowcase.filter((_, i) => i !== active);
-
-  useEffect(() => {
-    if (paused || reduce) return;
-    const t = setTimeout(() => setActive((a) => (a + 1) % homeShowcase.length), 7000);
-    return () => clearTimeout(t);
-  }, [paused, reduce, active]);
-
   const go = (dir: 1 | -1) =>
     setActive((a) => (a + dir + homeShowcase.length) % homeShowcase.length);
 
   return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-    >
+    <div>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           eyebrow="Top Destinations"
-          title="Iconic destinations across the"
-          accent="Middle East."
+          title="Iconic destinations across the Middle East"
         />
-        <Reveal delay={0.15} className="flex gap-3">
-          <button
-            onClick={() => go(-1)}
-            aria-label="Previous destination"
-            className="glass grid h-12 w-12 place-items-center rounded-full text-ink transition-transform hover:scale-105 active:scale-95"
-          >
-            <ArrowLeft size={19} />
+        <div className="flex gap-2">
+          <button onClick={() => go(-1)} aria-label="Previous destination" className="icon-btn !h-12 !w-12">
+            <ArrowLeft size={18} aria-hidden />
           </button>
-          <button
-            onClick={() => go(1)}
-            aria-label="Next destination"
-            className="liquid-glass liquid-green grid h-12 w-12 place-items-center rounded-full"
-          >
-            <ArrowRight size={19} />
+          <button onClick={() => go(1)} aria-label="Next destination" className="icon-btn !h-12 !w-12">
+            <ArrowRight size={18} aria-hidden />
           </button>
-        </Reveal>
-      </div>
-
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_330px]">
-        {/* Featured destination */}
-        <div data-cursor="Explore" className="emerald-edge relative min-h-[480px] overflow-hidden rounded-[2rem] text-white">
-          <AnimatePresence mode="popLayout">
-            <motion.div
-              key={featured.id}
-              initial={{ opacity: 0, scale: 1.07, clipPath: "inset(0 0 0 12%)" }}
-              animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0 0%)" }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: EASE }}
-              className="absolute inset-0"
-            >
-              <Image src={featured.image} alt={featured.imageAlt} fill quality={90} sizes="(max-width:1024px) 100vw, 70vw" className="object-cover" />
-            </motion.div>
-          </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#04120b]/92 via-[#04120b]/25 to-transparent" aria-hidden />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04120b]/55 via-transparent to-transparent" aria-hidden />
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={featured.id}
-              initial={{ opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.55, ease: EASE }}
-              className="absolute inset-x-0 bottom-0 p-7 sm:p-9"
-            >
-              <p className="glass-dark inline-flex rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.24em] text-white">
-                Featured Destination
-              </p>
-              <h3 className="mt-4 font-display text-5xl font-semibold sm:text-6xl">{featured.name}</h3>
-              <p className="mt-3 max-w-md leading-relaxed text-white/88">{featured.description}</p>
-              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white/90">
-                {featured.highlights.map((h) => (
-                  <li key={h.label} className="flex items-center gap-2">
-                    <span className="text-[#2fe673]"><HighlightIcon icon={h.icon} size={18} /></span>
-                    {h.label}
-                  </li>
-                ))}
-              </ul>
-              <Magnetic className="mt-7">
-                <Link href={featured.href} className="liquid-glass liquid-green group flex min-h-[52px] items-center gap-2 rounded-full px-6 py-3 font-bold">
-                  Explore {featured.name}
-                  <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Magnetic>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Side stack — click to swap featured */}
-        <div className="grid gap-5 min-[560px]:grid-cols-3 lg:grid-cols-1" role="tablist" aria-label="Choose featured destination">
-          {others.map((dest) => (
-            <button
-              key={dest.id}
-              role="tab"
-              aria-selected={false}
-              aria-label={`Feature ${dest.name}`}
-              onClick={() => setActive(homeShowcase.findIndex((d) => d.id === dest.id))}
-              className="group relative min-h-[132px] overflow-hidden rounded-[1.5rem] text-left text-white transition-transform duration-500 hover:scale-[1.015] active:scale-[0.99] lg:min-h-0"
-            >
-              <Image src={dest.image} alt={dest.imageAlt} fill quality={80} sizes="(max-width:1024px) 50vw, 330px" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.07]" />
-              <span className="absolute inset-0 bg-gradient-to-t from-[#04120b]/85 via-transparent to-transparent" aria-hidden />
-              <span className="absolute bottom-4 left-5 font-display text-2xl font-semibold [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
-                {dest.name}
-              </span>
-              <span className="glass-dark absolute bottom-4 right-4 grid h-9 w-9 place-items-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden>
-                <ArrowRight size={15} />
-              </span>
-            </button>
-          ))}
         </div>
       </div>
 
-      {/* Progress segments */}
-      <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Featured destination progress">
+      <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Choose featured destination">
         {homeShowcase.map((dest, i) => (
           <button
             key={dest.id}
             role="tab"
             aria-selected={i === active}
-            aria-label={`Show ${dest.name}`}
             onClick={() => setActive(i)}
-            className="flex h-11 items-center px-1"
+            className="chip"
           >
-            <span className={`block h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-12 bg-[#2fe673] shadow-[0_0_12px_rgba(47,230,115,0.8)]" : "w-6 bg-muted/35"}`} />
+            {dest.name}
           </button>
         ))}
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+        <article key={featured.id} className="tile group relative min-h-[440px] overflow-hidden !bg-[#0f1215]">
+          <Image src={featured.image} alt={featured.imageAlt} fill quality={90} sizes="(max-width:1024px) 100vw, 70vw" className="tile-img object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f1215]/92 via-[#0f1215]/30 to-transparent" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+            <p className="tag">Featured Destination</p>
+            <h3 className="mt-3 font-display text-4xl font-bold sm:text-5xl">{featured.name}</h3>
+            <p className="mt-2 max-w-md leading-relaxed text-white/90">{featured.description}</p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white/90">
+              {featured.highlights.map((h) => (
+                <li key={h.label} className="flex items-center gap-2">
+                  <HighlightIcon icon={h.icon} size={17} />
+                  {h.label}
+                </li>
+              ))}
+            </ul>
+            <Link href={featured.href} className="btn-primary mt-6 min-h-[48px] !px-6">
+              Explore {featured.name}
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+        </article>
+
+        <div className="grid gap-4 min-[560px]:grid-cols-3 lg:grid-cols-1">
+          {homeShowcase.map((dest, i) => (
+            <button
+              key={dest.id}
+              onClick={() => setActive(i)}
+              aria-pressed={i === active}
+              aria-label={`Feature ${dest.name}`}
+              className={`tile group relative min-h-[120px] overflow-hidden text-left !bg-[#0f1215] lg:min-h-0 ${i === active ? "is-selected" : ""}`}
+            >
+              <Image src={dest.image} alt={dest.imageAlt} fill quality={80} sizes="(max-width:1024px) 50vw, 320px" className="tile-img object-cover" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#0f1215]/88 via-transparent to-transparent" aria-hidden />
+              <span className="absolute bottom-3.5 left-4 font-display text-xl font-bold text-white">
+                {dest.name}
+              </span>
+              {i === active && (
+                <span className="tag absolute right-3 top-3">Selected</span>
+              )}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Popular Packages — three photographic concept cards                */
-/* ------------------------------------------------------------------ */
-
 export function PopularPackages() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading
-          eyebrow="Popular Packages"
-          title="Journeys travellers"
-          accent="love most."
-        />
-        <Reveal delay={0.15}>
-          <Link href="/packages" className="glass group flex min-h-[48px] items-center gap-2 rounded-full px-5 py-3 font-semibold text-ink transition-transform hover:scale-[1.03] active:scale-95">
-            View All Packages <ArrowRight size={17} className="text-accent transition-transform group-hover:translate-x-1" />
-          </Link>
-        </Reveal>
+        <SectionHeading eyebrow="Popular Packages" title="Journeys travellers love most" />
+        <Link href="/packages" className="btn-secondary">
+          View All Packages <ArrowRight size={16} aria-hidden />
+        </Link>
       </div>
-
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {packages.map((pkg, i) => (
-          <Reveal key={pkg.slug} delay={i * 0.12} className="h-full">
-            <article data-cursor="View" className="emerald-edge group relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[1.75rem] text-white">
-              <Image src={pkg.image} alt={pkg.imageAlt} fill quality={85} sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06]" />
-              <span className="absolute inset-0 bg-gradient-to-t from-[#04120b]/95 via-[#04120b]/30 to-transparent" aria-hidden />
-              <span className="glass-dark absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white">
-                {pkg.durationBadge}
-              </span>
-              <div className="relative mt-auto p-6">
-                <h3 className="font-display text-[1.7rem] font-semibold leading-tight">{pkg.displayTitle}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/85">{pkg.displaySummary}</p>
-                <div className="mt-5 flex items-end justify-between gap-3">
-                  <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-sm text-white/70">From</span>
-                    <span className="font-display text-2xl font-semibold">{formatAed(pkg.priceAed)}</span>
-                    {pkg.wasPriceAed && (
-                      <span className="text-sm text-white/55 line-through">{formatAed(pkg.wasPriceAed)}</span>
-                    )}
-                  </p>
-                  <Link
-                    href={`/packages/${pkg.slug}`}
-                    aria-label={`View ${pkg.displayTitle} package`}
-                    className="liquid-glass liquid-green grid h-12 w-12 shrink-0 place-items-center rounded-full"
-                  >
-                    <ArrowRight size={19} />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          </Reveal>
+          <PackageCard key={pkg.slug} pkg={pkg} index={i} />
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted">{PRICE_BASIS}</p>
@@ -498,60 +309,51 @@ export function PopularPackages() {
   );
 }
 
-/* Marquee strip */
+/* Static facts strip (continuous marquee removed per 2026-12-29 note) */
 export function Marquee() {
   const items = [
     "Azerbaijan · Baku", "Dubai & Abu Dhabi", "Georgia · Tbilisi", "Since 1996",
     "24/7 Support", "10 Branches", "Solo · Family · Group", "Packages from 666 AED",
   ];
-  const row = [...items, ...items];
   return (
-    <div className="overflow-hidden border-y border-line py-5" aria-hidden>
-      <div className="marquee-track flex w-max items-center gap-8 pr-8">
-        {row.map((item, i) => (
-          <span key={i} className="flex items-center gap-8 whitespace-nowrap font-display text-xl font-medium text-ink/80">
-            {item} <Sparkles size={16} className="text-accent" />
-          </span>
+    <div className="border-y border-line py-4">
+      <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+        {items.map((item) => (
+          <li key={item} className="font-mono text-[13px] uppercase tracking-[0.08em] text-muted">
+            {item}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
-/* FAQ accordion */
 export function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <div className="mx-auto max-w-3xl">
-      <SectionHeading eyebrow="Good to know" title="Questions," accent="answered honestly." align="center" />
+      <SectionHeading eyebrow="Good to know" title="Questions, answered honestly" align="center" />
       <div className="mt-10 space-y-3">
         {faqs.map((faq, i) => {
           const isOpen = open === i;
           return (
-            <Reveal key={faq.q} delay={i * 0.06}>
-              <div className={`neu overflow-hidden rounded-3xl transition-colors duration-500 ${isOpen ? "neu-pressed" : ""}`}>
+            <Reveal key={faq.q} delay={Math.min(i, 3) * 0.08}>
+              <div className={`card overflow-hidden ${isOpen ? "!border-[color-mix(in_srgb,var(--color-accent)_40%,var(--color-border))]" : ""}`}>
                 <button
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
                 >
-                  <span className="font-display text-lg font-semibold text-ink">{faq.q}</span>
-                  <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.4, ease: EASE }} className="shrink-0 text-accent">
-                    <ChevronDown size={20} />
-                  </motion.span>
+                  <span className="font-display text-[17px] font-bold text-ink">{faq.q}</span>
+                  <ChevronDown
+                    size={19}
+                    aria-hidden
+                    className={`shrink-0 text-muted transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: EASE }}
-                    >
-                      <p className="px-6 pb-6 leading-relaxed text-muted">{faq.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isOpen && (
+                  <p className="px-5 pb-5 leading-relaxed text-muted sm:px-6">{faq.a}</p>
+                )}
               </div>
             </Reveal>
           );
@@ -569,15 +371,13 @@ export function TrustRow() {
     { icon: Plane, title: "10 branches", text: "Dubai HQ plus India, Sri Lanka & Philippines" },
   ];
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item, i) => (
-        <Reveal key={item.title} delay={i * 0.1}>
-          <div className="lift neu flex h-full items-start gap-4 rounded-3xl p-6">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-strong">
-              <item.icon size={22} strokeWidth={1.7} />
-            </span>
+        <Reveal key={item.title} delay={i * 0.08} className="h-full">
+          <div className="tile flex h-full items-start gap-4 p-6">
+            <item.icon size={24} strokeWidth={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden />
             <span>
-              <span className="block font-display text-lg font-semibold text-ink">{item.title}</span>
+              <span className="block font-display text-[17px] font-bold text-ink">{item.title}</span>
               <span className="mt-1 block text-sm leading-relaxed text-muted">{item.text}</span>
             </span>
           </div>
@@ -588,20 +388,16 @@ export function TrustRow() {
 }
 
 /**
- * Looping Dubai hero background video (Pexels 14918326, see lib/data.ts).
- * Mobile-first load strategy:
- *  - <=768px screens download ONLY the 720p file (4.4MB) via the media
- *    attribute on <source>; desktop gets 1080p (8.5MB).
- *  - prefers-reduced-motion, Save-Data, or 2g/3g connections: no video
- *    at all — the HQ poster image underneath stays as the hero.
- *  - Pauses when scrolled off-screen or the tab is hidden; fades in
- *    smoothly once it can play. Decorative: aria-hidden, no controls.
+ * Looping Dubai hero background video (Pexels 14918326).
+ * Mobile-first: <=768px downloads ONLY the 720p file via the media
+ * attribute; desktop gets 1080p. prefers-reduced-motion, Save-Data
+ * or 2g/3g: poster image only. Pauses off-screen / hidden tab.
+ * Decorative: aria-hidden, no controls, scrim sits above it.
  */
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(true);
   const [ready, setReady] = useState(false);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
     const conn = (navigator as Navigator & {
@@ -610,8 +406,14 @@ function HeroVideo() {
     const slow = conn?.effectiveType
       ? ["slow-2g", "2g", "3g"].includes(conn.effectiveType)
       : false;
-    if (reduce || conn?.saveData || slow) setEnabled(false);
-  }, [reduce]);
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      conn?.saveData ||
+      slow
+    ) {
+      setEnabled(false);
+    }
+  }, []);
 
   useEffect(() => {
     const video = ref.current;
@@ -648,7 +450,7 @@ function HeroVideo() {
       preload="metadata"
       poster={HERO_VIDEO.poster}
       onCanPlay={() => setReady(true)}
-      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}
+      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${ready ? "opacity-100" : "opacity-0"}`}
     >
       <source src={HERO_VIDEO.mobile} media="(max-width: 768px)" type="video/mp4" />
       <source src={HERO_VIDEO.desktop} type="video/mp4" />

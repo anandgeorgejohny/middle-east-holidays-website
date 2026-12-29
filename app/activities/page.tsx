@@ -23,7 +23,7 @@ export default function ActivitiesPage() {
         image={IMAGES.ainDubai}
         imageAlt="Ain Dubai observation wheel and Dubai skyline"
       />
-      <section className="mx-auto max-w-7xl px-5 py-16">
+      <section className="container-x section-pad ">
         <SectionHeading
           eyebrow="Bookable experiences"
           title="Popular Dubai"
@@ -36,9 +36,9 @@ export default function ActivitiesPage() {
           ))}
         </div>
         <Reveal className="mt-16">
-          <div className="glass rounded-[2rem] p-8 sm:p-10">
+          <div className="card rounded-[14px] p-8 sm:p-10">
             <SectionHeading eyebrow="Make a trip of it" title="Pair activities with" accent="a full package." text="Our Dubai & Abu Dhabi package starts from 666 AED — add Ain Dubai or Atlantis and let us handle the rest." />
-            <Link href="/packages/dubai-and-abu-dhabi" className="group mt-6 inline-flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.04] active:scale-95">
+            <Link href="/packages/dubai-and-abu-dhabi" className="group mt-6 inline-flex items-center gap-2 btn-primary px-6 py-3.5 font-bold transition-transform">
               View Dubai &amp; Abu Dhabi package <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

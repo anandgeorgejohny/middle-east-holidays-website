@@ -16,16 +16,16 @@ export default function DestinationsPage() {
   return (
     <>
       <DestinationsExplorer />
-      <section className="mx-auto max-w-7xl px-5 py-16">
+      <section className="container-x section-pad ">
         <Reveal>
-          <div className="glass rounded-[2rem] p-8 sm:p-10">
+          <div className="card rounded-[14px] p-8 sm:p-10">
             <SectionHeading
               eyebrow="Beyond the signatures"
               title="Dreaming of"
               accent="somewhere else?"
               text="As a destination management company we also arrange travel across Asia, the CIS, Europe and the GCC — solo, family and group. Ask us; if we can plan it beautifully, we will."
             />
-            <Link href="/contact" className="liquid-glass liquid-green group mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-full px-6 py-3.5 font-bold">
+            <Link href="/contact" className="btn-primary mt-7 inline-flex min-h-[52px] items-center gap-2 px-6 py-3.5 font-bold">
               Plan my trip <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

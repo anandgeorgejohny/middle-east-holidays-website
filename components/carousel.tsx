@@ -1,12 +1,10 @@
 "use client";
 
 /**
- * Animated packages carousel: drag (desktop) / swipe snap-scroll with
- * next-card peek (mobile), autoplay that pauses on hover/touch/focus,
- * spring progress bar, dots and 44px prev/next controls.
+ * Packages carousel: manual prev/next + dots, swipe snap-scroll.
+ * No autoplay (2026-12-29 note: no continuous background motion).
  */
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useCallback, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { packages } from "@/lib/data";
 import { PackageCard } from "./ui";
@@ -22,8 +20,7 @@ const finePointer = () =>
 export function PackagesCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const drag = useRef<{ startX: number; startScroll: number; active: boolean }>({
     startX: 0, startScroll: 0, active: false,
   });
@@ -37,11 +34,6 @@ export function PackagesCarousel() {
     setIndex(next);
   }, [reduce]);
 
-  useEffect(() => {
-    if (paused || reduce) return;
-    const t = setInterval(() => goTo(index + 1), 4500);
-    return () => clearInterval(t);
-  }, [paused, reduce, index, goTo]);
 
   function onScroll() {
     const track = trackRef.current;
@@ -57,11 +49,6 @@ export function PackagesCarousel() {
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
       role="region"
       aria-roledescription="carousel"
       aria-label="Popular packages"
@@ -99,25 +86,17 @@ export function PackagesCarousel() {
           <button
             onClick={() => goTo(index - 1)}
             aria-label="Previous package"
-            className="glass grid h-11 w-11 place-items-center rounded-full text-ink transition-transform hover:scale-105 active:scale-90"
+            className="icon-btn"
           >
             <ArrowLeft size={18} />
           </button>
           <button
             onClick={() => goTo(index + 1)}
             aria-label="Next package"
-            className="liquid-glass liquid-green grid h-11 w-11 place-items-center rounded-full transition-transform active:scale-90"
+            className="icon-btn"
           >
             <ArrowRight size={18} />
           </button>
-        </div>
-        {/* progress */}
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
-          <motion.div
-            className="h-full rounded-full bg-accent"
-            animate={{ width: `${((index + 1) / packages.length) * 100}%` }}
-            transition={{ type: "spring", stiffness: 160, damping: 26 }}
-          />
         </div>
         <div className="flex gap-1.5" role="tablist" aria-label="Choose package slide">
           {packages.map((pkg, i) => (
@@ -127,9 +106,9 @@ export function PackagesCarousel() {
               aria-selected={i === index}
               aria-label={`Go to ${pkg.title}`}
               onClick={() => goTo(i)}
-              className={`h-11 rounded-full px-1 transition-all ${i === index ? "w-8" : "w-4"}`}
+              className={`flex h-11 items-center rounded-[6px] px-1 ${i === index ? "w-9" : "w-5"}`}
             >
-              <span className={`block h-2 rounded-full transition-colors ${i === index ? "bg-accent" : "bg-muted/40"}`} />
+              <span className={`block h-1.5 w-full rounded-[3px] transition-colors ${i === index ? "bg-accent" : "bg-muted/40"}`} />
             </button>
           ))}
         </div>

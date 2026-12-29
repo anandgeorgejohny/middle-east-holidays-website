@@ -1,12 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpDown, Compass } from "lucide-react";
 import Link from "next/link";
 import { CalendarDays, Users, X } from "lucide-react";
 import { destinations, packages } from "@/lib/data";
-import { PackageCard, EASE } from "./ui";
+import { PackageCard } from "./ui";
 
 export function PackagesExplorer({
   initialDestination = "",
@@ -37,19 +36,16 @@ export function PackagesExplorer({
     return list;
   }, [destination, maxPrice, sort]);
 
-  const chip = (active: boolean) =>
-    `min-h-[44px] rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-300 active:scale-95 ${
-      active ? "liquid-glass liquid-green font-bold" : "glass text-ink hover:text-accent-strong"
-    }`;
+  const chip = "chip";
 
   return (
     <div>
-      <div className="glass sticky top-[5.5rem] sm:top-24 z-30 flex flex-wrap items-center gap-2 rounded-[1.75rem] p-3">
-        <button onClick={() => setDestination("")} className={chip(destination === "")} aria-pressed={destination === ""}>
+      <div className="glass sticky top-[4.5rem] z-30 flex flex-wrap items-center gap-2 rounded-[14px] p-3">
+        <button onClick={() => setDestination("")} className={chip} aria-pressed={destination === ""}>
           All destinations
         </button>
         {destinations.map((d) => (
-          <button key={d.slug} onClick={() => setDestination(d.slug)} className={chip(destination === d.slug)} aria-pressed={destination === d.slug}>
+          <button key={d.slug} onClick={() => setDestination(d.slug)} className={chip} aria-pressed={destination === d.slug}>
             {d.country}
           </button>
         ))}
@@ -60,11 +56,11 @@ export function PackagesExplorer({
           { v: "1100", label: "≤ 1,100 AED" },
           { v: "1200", label: "≤ 1,200 AED" },
         ].map((b) => (
-          <button key={b.label} onClick={() => setMaxPrice(b.v)} className={chip(maxPrice === b.v)} aria-pressed={maxPrice === b.v}>
+          <button key={b.label} onClick={() => setMaxPrice(b.v)} className={chip} aria-pressed={maxPrice === b.v}>
             {b.label}
           </button>
         ))}
-        <label className="glass ml-auto flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2.5 text-base sm:text-sm font-semibold text-ink">
+        <label className="ml-auto flex min-h-[44px] items-center gap-2 rounded-[8px] border border-line bg-surface px-3.5 py-2 text-base sm:text-sm font-medium text-ink">
           <ArrowUpDown size={15} className="text-accent" />
           <span className="sr-only">Sort packages</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="cursor-pointer bg-transparent focus:outline-none">
@@ -79,27 +75,27 @@ export function PackagesExplorer({
         <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Your search preferences">
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted">Your preferences</span>
           {destination && (
-            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-strong">
+            <span className="flex min-h-[40px] items-center gap-1.5 rounded-[6px] bg-accent-soft px-3 py-1.5 text-sm font-medium text-ink">
               {destinations.find((d) => d.slug === destination)?.country}
-              <button onClick={() => setDestination("")} aria-label="Clear destination preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-surface"><X size={14} /></button>
+              <button onClick={() => setDestination("")} aria-label="Clear destination preference" className="grid h-7 w-7 place-items-center rounded-[6px] hover:bg-surface"><X size={14} /></button>
             </span>
           )}
           {maxPrice && (
-            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm font-semibold text-accent-strong">
+            <span className="flex min-h-[40px] items-center gap-1.5 rounded-[6px] bg-accent-soft px-3 py-1.5 text-sm font-medium text-ink">
               Up to {Number(maxPrice).toLocaleString()} AED
-              <button onClick={() => setMaxPrice("")} aria-label="Clear budget preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-surface"><X size={14} /></button>
+              <button onClick={() => setMaxPrice("")} aria-label="Clear budget preference" className="grid h-7 w-7 place-items-center rounded-[6px] hover:bg-surface"><X size={14} /></button>
             </span>
           )}
           {date && (
-            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink">
+            <span className="flex min-h-[40px] items-center gap-1.5 rounded-[6px] border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink">
               <CalendarDays size={15} className="text-accent" /> {date}
-              <button onClick={() => setDate("")} aria-label="Clear date preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-accent-soft"><X size={14} /></button>
+              <button onClick={() => setDate("")} aria-label="Clear date preference" className="grid h-7 w-7 place-items-center rounded-[6px] hover:bg-accent-soft"><X size={14} /></button>
             </span>
           )}
           {travellers && (
-            <span className="flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink">
+            <span className="flex min-h-[40px] items-center gap-1.5 rounded-[6px] border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink">
               <Users size={15} className="text-accent" /> {travellers} traveller{travellers === "1" ? "" : "s"}
-              <button onClick={() => setTravellers("")} aria-label="Clear travellers preference" className="grid h-6 w-6 place-items-center rounded-full hover:bg-accent-soft"><X size={14} /></button>
+              <button onClick={() => setTravellers("")} aria-label="Clear travellers preference" className="grid h-7 w-7 place-items-center rounded-[6px] hover:bg-accent-soft"><X size={14} /></button>
             </span>
           )}
         </div>
@@ -123,40 +119,29 @@ export function PackagesExplorer({
             ...(travellers ? { travellers } : {}),
             ...(maxPrice ? { budget: `Up to ${Number(maxPrice).toLocaleString()} AED` } : {}),
           }).toString()}`}
-          className="liquid-glass liquid-green mt-4 inline-flex min-h-[44px] items-center rounded-full px-5 py-2.5 text-sm font-bold transition-transform hover:scale-[1.03] active:scale-95"
+          className="btn-primary mt-4"
         >
           Enquire with these preferences
         </Link>
       )}
 
-      <motion.div layout className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {results.map((pkg, i) => (
-            <motion.div
-              key={pkg.slug}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.5, ease: EASE }}
-            >
-              <PackageCard pkg={pkg} index={i} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {results.map((pkg, i) => (
+          <PackageCard key={pkg.slug} pkg={pkg} index={i} />
+        ))}
+      </div>
 
       {results.length === 0 && (
-        <div className="glass mt-10 rounded-[2rem] p-12 text-center">
+        <div className="card mt-10 p-12 text-center">
           <Compass size={40} className="mx-auto text-accent" />
-          <h3 className="mt-4 font-display text-2xl text-ink">No package matches — yet.</h3>
+          <h3 className="mt-4 font-display text-2xl font-bold text-ink">No package matches — yet.</h3>
           <p className="mx-auto mt-2 max-w-md text-muted">
             We customise trips across the UAE, Asia, CIS, Europe and GCC.
             Tell us your budget and dates and we will build one for you.
           </p>
           <button
             onClick={() => { setDestination(""); setMaxPrice(""); setDate(""); setTravellers(""); }}
-            className="liquid-glass liquid-green mt-6 min-h-[48px] rounded-full px-6 py-3 font-bold transition-transform hover:scale-[1.04] active:scale-95"
+            className="btn-primary mt-6 min-h-[48px] !px-6"
           >
             Clear filters
           </button>

@@ -54,7 +54,7 @@ const img = (id: string, w = 1600, q = 85) =>
 
 export const IMAGES = {
   dubaiHero: img("photo-1744094994762-510ada8cd1ef", 2400), // Burj Khalifa, Downtown Dubai
-  dubai: img("photo-1652707228067-25672fa0b082", 2400), // Burj Khalifa + skyline at dusk (footer band / hero poster)
+  dubai: img("photo-1652707228067-25672fa0b082", 2400), // Burj Khalifa + skyline at dusk
   bakuHero: img("photo-1744791986127-db0986bf3606", 2400), // Flame Towers, Baku
   baku: img("photo-1746382319834-9d45f941df44", 1600), // Baku Old City, Maiden Tower
   tbilisiHero: img("photo-1707833634540-f4c92117d68c", 2400), // Narikala Fortress, Tbilisi
@@ -62,28 +62,25 @@ export const IMAGES = {
   abuDhabi: img("photo-1619729239841-d7354ebf9bb3", 1600), // Sheikh Zayed Grand Mosque
   ainDubai: img("photo-1721974303220-57d1d812ed2a", 1600), // Ain Dubai over Bluewaters
   atlantis: img("photo-1724528074528-4e9402289d24", 1600), // Atlantis The Palm
-  desert: img("photo-1576159470850-494c8b17aca0", 2400), // Dubai desert dunes (full-bleed band)
-  // Concept redesign imagery (curl-verified 200 image/jpeg at w=2400, 2026-12-27):
+  desert: img("photo-1576159470850-494c8b17aca0", 2400), // Dubai desert dunes (full-bleed section)
+  // Additional imagery (curl-verified 200 image/jpeg at w=2400, 2026-12-27):
   dubaiFountain: img("photo-1702257795777-89c06fad8124", 2400), // Dubai Fountain + Burj Khalifa at night
   gergeti: img("photo-1563284223-333497472e88", 2400), // Gergeti Trinity Church, Kazbegi (Iman Gozal / Unsplash)
   abuDhabiHero: img("photo-1619729239841-d7354ebf9bb3", 2400), // Sheikh Zayed Grand Mosque, hero tier
 };
 
+
 /**
- * Looping hero background video — Pexels 14918326, "Time Lapse of a
- * Sunset Sky over Downtown Dubai" (Burj Khalifa at dusk, 11s, 24fps).
- * Pexels License: free for commercial use, attribution not required.
- * Source page: https://www.pexels.com/video/14918326/
- * Direct files curl-verified 200 video/mp4 on 2026-12-26.
- * Mobile load strategy: phones (<=768px) get the 720p file (4.4MB),
- * desktop the 1080p file (8.5MB); Save-Data / 2g-3g / reduced-motion
- * get the poster image only. See components/home.tsx.
+ * Looping hero background video (retained per correction) — Pexels
+ * 14918326, Burj Khalifa at dusk, 11s. Free Pexels license.
+ * Phones get the 720p file, desktop 1080p; Save-Data / 2g-3g /
+ * reduced-motion get the poster image only. See components/home.tsx.
  */
 export const HERO_VIDEO = {
   desktop:
-    "https://videos.pexels.com/video-files/14918326/14918326-hd_1920_1080_24fps.mp4", // 1920x1080, 8.5MB
+    "https://videos.pexels.com/video-files/14918326/14918326-hd_1920_1080_24fps.mp4",
   mobile:
-    "https://videos.pexels.com/video-files/14918326/14918326-hd_1280_720_24fps.mp4", // 1280x720, 4.4MB
+    "https://videos.pexels.com/video-files/14918326/14918326-hd_1280_720_24fps.mp4",
   poster: IMAGES.dubai,
 };
 
@@ -151,7 +148,7 @@ export interface TourPackage {
   imageAlt: string;
   inclusions: string[];
   exclusions: string[];
-  /** Concept card naming/copy (real title/summary kept for detail pages). */
+  /** Card naming/copy (real title/summary kept for detail pages). */
   displayTitle: string;
   displaySummary: string;
   /** Honest duration badge: only Baku publishes a fixed duration. */
@@ -319,7 +316,7 @@ export const activities: Activity[] = [
 ];
 
 /**
- * The four showcase destinations in the concept design (Dubai and Abu
+ * The four showcase destinations (Dubai and Abu
  * Dhabi are separate cards across three destination groups). Abu Dhabi
  * has no standalone destination page — it explores into the real
  * Dubai & Abu Dhabi package. Highlight icons are mapped in components.

@@ -27,7 +27,7 @@ export default function AboutPage() {
         image={IMAGES.desert}
         imageAlt="Golden desert dunes near Dubai at sunset"
       />
-      <section className="mx-auto max-w-7xl px-5 py-16">
+      <section className="container-x section-pad ">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <SectionHeading eyebrow="Our story" title="Dubai is home." accent="The region is our craft." />
@@ -51,41 +51,41 @@ export default function AboutPage() {
                 plus a skilled team means your journey is planned by people who have walked it.
               </p>
             </div>
-            <Link href="/contact" className="group mt-8 inline-flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3.5 font-bold transition-transform hover:scale-[1.04] active:scale-95">
+            <Link href="/contact" className="group mt-8 inline-flex items-center gap-2 btn-primary px-6 py-3.5 font-bold transition-transform">
               Start planning with us <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
           <Reveal delay={0.15}>
-            <div className="zoom-img emerald-edge relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
               <Image src={IMAGES.dubai} alt="Dubai skyline and Burj Khalifa, UAE" fill quality={85} sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
-              <span className="glass-dark absolute bottom-5 left-5 rounded-full px-4 py-2 text-sm font-semibold text-white">
+              <span className="tag absolute bottom-4 left-4">
                 {SITE.legalName} · Deira, Dubai
               </span>
             </div>
           </Reveal>
         </div>
 
-        <div className="glass mt-20 grid grid-cols-2 gap-8 rounded-[2rem] px-6 py-12 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-2 gap-8 border-y border-line py-10 lg:grid-cols-4">
           {honestStats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 0.1} className="text-center">
-              <p className="font-display text-5xl text-ink"><Counter value={stat.value} suffix={stat.suffix} /></p>
-              <p className="mt-2 text-xs font-bold uppercase tracking-[0.22em] text-muted">{stat.label}</p>
+            <Reveal key={stat.label} delay={i * 0.08} className="text-center">
+              <p className="font-display text-5xl font-bold text-ink"><Counter value={stat.value} suffix={stat.suffix} /></p>
+              <p className="eyebrow mt-2">{stat.label}</p>
             </Reveal>
           ))}
         </div>
 
-        <div id="why" className="mt-20 scroll-mt-28">
+        <div id="why" className="mt-16 scroll-mt-24">
           <SectionHeading eyebrow="What makes us different" title="The Middle East Holidays" accent="promise." align="center" />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {differentiators.map((d, i) => {
               const Icon = diffIcons[i];
               return (
-                <Reveal key={d.title} delay={i * 0.12}>
-                  <article className="lift group h-full rounded-[1.75rem] border border-line bg-surface p-8">
-                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-all duration-500 group-hover:-rotate-6 group-hover:bg-accent group-hover:text-[#04240f]">
+                <Reveal key={d.title} delay={i * 0.08}>
+                  <article className="tile group h-full p-8">
+                    <span className="grid h-14 w-14 place-items-center rounded-[10px] bg-accent-soft text-accent-strong transition-colors duration-300 group-hover:bg-accent group-hover:text-[#0f1215]">
                       <Icon size={26} />
                     </span>
-                    <h3 className="mt-5 font-display text-2xl text-ink">{d.title}</h3>
+                    <h3 className="mt-5 font-display text-2xl font-bold text-ink">{d.title}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{d.text}</p>
                   </article>
                 </Reveal>
@@ -94,9 +94,9 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-20"><TrustRow /></div>
+        <div className="mt-16"><TrustRow /></div>
 
-        <div className="mt-20">
+        <div className="mt-16">
           <SectionHeading eyebrow="Signature destinations" title="Where we" accent="take you." />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {destinations.map((d, i) => (

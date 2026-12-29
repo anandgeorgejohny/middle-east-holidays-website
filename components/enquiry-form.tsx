@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Mail, MessageCircle, Send, Loader2 } from "lucide-react";
 import { destinations, packages, activities } from "@/lib/data";
-import { EASE } from "./ui";
 
 export interface EnquiryPrefill {
   destination?: string;
@@ -15,9 +13,8 @@ export interface EnquiryPrefill {
   budget?: string;
 }
 
-const inputCls =
-  "neu-inset min-h-[48px] w-full rounded-2xl px-4 py-3 text-base text-ink placeholder:text-muted transition-colors focus:outline-none sm:text-sm";
-const labelCls = "mb-1.5 block text-xs font-bold uppercase tracking-[0.16em] text-muted";
+const inputCls = "input";
+const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted";
 
 export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
   const activity = activities.find((a) => a.slug === prefill.activity);
@@ -63,18 +60,10 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
 
   return (
     <div className="relative" data-cta-hide>
-      <AnimatePresence mode="wait">
         {state === "done" ? (
-          <motion.div
-            key="done"
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="rounded-[2rem] border border-accent bg-accent-soft p-8 text-center"
-            role="status"
-          >
+          <div className="card border-accent p-8 text-center" role="status">
             <CheckCircle2 size={48} className="mx-auto text-accent" />
-            <h3 className="mt-4 font-display text-3xl text-ink">Enquiry received, {form.name.split(" ")[0]}!</h3>
+            <h3 className="mt-4 font-display text-2xl font-bold text-ink">Enquiry received, {form.name.split(" ")[0]}!</h3>
             <p className="mx-auto mt-2 max-w-md text-muted">
               Our travel team will get back to you shortly. Want a faster reply?
               Send the same details straight to us on WhatsApp:
@@ -82,26 +71,22 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {handoff && (
                 <>
-                  <a href={handoff.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-2 liquid-glass liquid-green rounded-full px-6 py-3 font-bold transition-transform hover:scale-[1.04] active:scale-95">
+                  <a href={handoff.whatsapp} target="_blank" rel="noreferrer" className="btn-primary min-h-[48px] !px-6">
                     <MessageCircle size={18} /> Continue on WhatsApp
                   </a>
-                  <a href={handoff.mailto} className="flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 font-semibold text-ink transition-transform hover:scale-[1.04] active:scale-95">
+                  <a href={handoff.mailto} className="btn-secondary min-h-[48px] !px-6">
                     <Mail size={18} /> Send by email
                   </a>
                 </>
               )}
             </div>
-          </motion.div>
+          </div>
         ) : (
-          <motion.form
-            key="form"
+          <form
             method="post"
             action="/api/enquiries"
             onSubmit={submit}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -12 }}
-            className="glass rounded-[2rem] p-6 sm:p-8"
+            className="card p-6 sm:p-8"
             aria-label="Travel enquiry form"
           >
             {/* Honeypot — hidden from humans, catches bots */}
@@ -165,7 +150,7 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
             </div>
 
             {state === "error" && (
-              <p role="alert" className="mt-4 rounded-2xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-300">
+              <p role="alert" className="mt-4 rounded-[8px] border border-error/40 bg-error/10 px-4 py-3 text-sm font-medium text-ink">
                 {error} Your details were not sent — please check the fields and
                 try again, or reach us on WhatsApp at +971 52 633 6559.
               </p>
@@ -174,7 +159,7 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
             <button
               type="submit"
               disabled={state === "sending"}
-              className="liquid-glass liquid-green mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 py-4 font-semibold disabled:opacity-60"
+              className="btn-primary mt-6 min-h-[52px] w-full !px-6"
             >
               {state === "sending" ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : <><Send size={18} /> Send enquiry</>}
             </button>
@@ -182,9 +167,8 @@ export function EnquiryForm({ prefill = {} }: { prefill?: EnquiryPrefill }) {
               By sending, you agree we may contact you about this enquiry on
               WhatsApp/email. No spam, ever — our team replies personally.
             </p>
-          </motion.form>
+          </form>
         )}
-      </AnimatePresence>
     </div>
   );
 }

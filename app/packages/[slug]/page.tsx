@@ -47,26 +47,26 @@ export default async function PackagePage({
     <>
       {/* Cinematic package hero */}
       <section className="relative overflow-hidden">
-        <Image src={pkg.image} alt={pkg.imageAlt} fill priority quality={90} sizes="100vw" className="kenburns object-cover" />
-        <div className="absolute inset-0" style={{ background: "var(--hero-overlay)" }} />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-40 sm:pt-48">
+        <Image src={pkg.image} alt={pkg.imageAlt} fill priority quality={90} sizes="100vw" className="hero-parallax object-cover" />
+        <div className="absolute inset-0" style={{ background: "var(--hero-scrim)" }} />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--color-bg)] to-transparent" />
+        <div className="container-x relative pb-16 pt-16 sm:pb-20 sm:pt-20">
           <Reveal>
             <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.26em] text-white/85">
               <Link href="/packages" className="hover:text-white">Packages</Link>
               <span aria-hidden>/</span>
               {dest && <Link href={`/destinations/${dest.slug}`} className="hover:text-white">{dest.country}</Link>}
             </p>
-            <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.02] text-white sm:text-6xl">{pkg.title}</h1>
+            <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[1.02] text-white sm:text-6xl">{pkg.title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{pkg.summary}</p>
-            <div className="glass-dark mt-8 inline-flex flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl px-6 py-4 text-white">
+            <div className="mt-8 inline-flex rounded-[14px] border border-white/12 bg-[#171b20]/92 flex-wrap items-center gap-x-6 gap-y-3 rounded-[14px] px-6 py-4 text-white">
               <PriceTag price={pkg.priceAed} was={pkg.wasPriceAed} light />
               <span className="flex items-center gap-1.5 text-sm"><MapPin size={16} /> {pkg.city}</span>
               <span className="flex items-center gap-1.5 text-sm"><Clock size={16} /> {pkg.durationLabel}</span>
               <a
                 href={whatsappLink(`Hello Middle East Holidays, I'm interested in the ${pkg.title} package (from ${pkg.priceAed} AED).`)}
                 target="_blank" rel="noreferrer"
-                className="flex min-h-[44px] items-center gap-2 liquid-glass liquid-green rounded-full px-5 py-2.5 text-sm font-bold transition-transform hover:scale-[1.04] active:scale-95"
+                className="flex min-h-[44px] items-center gap-2 btn-primary px-5 py-2.5 text-sm font-bold transition-transform"
               >
                 <MessageCircle size={16} /> Ask on WhatsApp
               </a>
@@ -82,7 +82,7 @@ export default async function PackagePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14">
+      <section className="container-x section-pad ">
         <div className="grid items-start gap-12 lg:grid-cols-[1.35fr_1fr]">
           <div>
             {/* Itinerary (only Baku publishes one — others are honest about it) */}
@@ -99,14 +99,14 @@ export default async function PackagePage({
             {pkg.itinerary ? (
               <ol className="relative mt-10 space-y-0 border-l-2 border-dashed border-line pl-0">
                 {pkg.itinerary.map((day, i) => (
-                  <Reveal key={day.day} delay={i * 0.1}>
+                  <Reveal key={day.day} delay={i * 0.08}>
                     <li className="relative flex gap-5 pb-8 pl-8 last:pb-0">
-                      <span className="absolute -left-[13px] top-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-bold text-[#04240f]">
+                      <span className="absolute -left-[13px] top-1 grid h-6 w-6 place-items-center rounded-[6px] bg-accent text-[11px] font-bold text-[#0f1215]">
                         {i + 1}
                       </span>
-                      <div className="lift neu w-full rounded-3xl p-6">
-                        <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent-strong">{day.day}</p>
-                        <h3 className="mt-1 font-display text-2xl text-ink">{day.title}</h3>
+                      <div className="card w-full p-6">
+                        <p className="eyebrow text-accent-strong">{day.day}</p>
+                        <h3 className="mt-1 font-display text-2xl font-bold text-ink">{day.title}</h3>
                       </div>
                     </li>
                   </Reveal>
@@ -114,8 +114,8 @@ export default async function PackagePage({
               </ol>
             ) : (
               <Reveal className="mt-8">
-                <div className="rounded-[2rem] border border-dashed border-accent bg-accent-soft p-8">
-                  <h3 className="font-display text-2xl text-ink">Tailored to you, not templated.</h3>
+                <div className="rounded-[14px] border border-dashed border-accent bg-accent-soft p-8">
+                  <h3 className="font-display text-2xl font-bold text-ink">Tailored to you, not templated.</h3>
                   <p className="mt-2 leading-relaxed text-muted">{pkg.itineraryNote}</p>
                 </div>
               </Reveal>
@@ -132,8 +132,8 @@ export default async function PackagePage({
             </div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <Reveal>
-                <div className="h-full glass rounded-[2rem] p-7">
-                  <h3 className="font-display text-2xl text-ink">Inclusions</h3>
+                <div className="card h-full rounded-[14px] p-7">
+                  <h3 className="font-display text-2xl font-bold text-ink">Inclusions</h3>
                   <ul className="mt-4 space-y-3">
                     {pkg.inclusions.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-muted">
@@ -144,8 +144,8 @@ export default async function PackagePage({
                 </div>
               </Reveal>
               <Reveal delay={0.12}>
-                <div className="h-full glass rounded-[2rem] p-7">
-                  <h3 className="font-display text-2xl text-ink">Exclusions</h3>
+                <div className="card h-full rounded-[14px] p-7">
+                  <h3 className="font-display text-2xl font-bold text-ink">Exclusions</h3>
                   <ul className="mt-4 space-y-3">
                     {pkg.exclusions.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-muted">
@@ -158,8 +158,8 @@ export default async function PackagePage({
             </div>
 
             <Reveal className="mt-6">
-              <div className="glass rounded-[2rem] p-7">
-                <h3 className="font-display text-2xl text-ink">At a glance</h3>
+              <div className="card rounded-[14px] p-7">
+                <h3 className="font-display text-2xl font-bold text-ink">At a glance</h3>
                 <dl className="mt-5 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
                   {([
                     ["Duration", pkg.comparison.duration],
@@ -188,8 +188,8 @@ export default async function PackagePage({
           {/* Sticky enquiry */}
           <div className="lg:sticky lg:top-28">
             <Reveal delay={0.1}>
-              <h2 className="mb-5 font-display text-3xl text-ink">
-                Enquire about <em className="text-gradient">this trip</em>
+              <h2 className="mb-5 font-display text-3xl font-bold text-ink">
+                Enquire about this trip
               </h2>
               <EnquiryForm prefill={{ packageSlug: pkg.slug, destination: dest?.country }} />
             </Reveal>
@@ -204,7 +204,7 @@ export default async function PackagePage({
             ))}
           </div>
           <Reveal className="mt-10 text-center">
-            <Link href="/packages" className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3.5 font-semibold text-ink transition-transform hover:scale-[1.04] active:scale-95">
+            <Link href="/packages" className="btn-secondary min-h-[48px] !px-6">
               View all packages <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>

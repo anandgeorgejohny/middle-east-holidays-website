@@ -32,21 +32,21 @@ export default async function ContactPage({
         image={IMAGES.tbilisiHero}
         imageAlt="Tbilisi, Georgia — Narikala Fortress and old town rooftops"
       />
-      <section className="mx-auto max-w-7xl px-5 py-16">
+      <section className="container-x section-pad ">
         <div data-cta-hide className="grid items-start gap-12 lg:grid-cols-[1fr_1.35fr]">
           <div className="space-y-4 lg:sticky lg:top-28">
             <Reveal>
-              <div className="glass rounded-[2rem] p-7">
-                <h2 className="font-display text-2xl text-ink">{SITE.legalName}</h2>
+              <div className="card rounded-[14px] p-7">
+                <h2 className="font-display text-2xl font-bold text-ink">{SITE.legalName}</h2>
                 <ul className="mt-5 space-y-4 text-muted">
                   <li className="flex items-start gap-3"><MapPin size={19} className="mt-0.5 shrink-0 text-accent" /> {SITE.hq.address}</li>
-                  <li><a href={SITE.hq.phoneHref} className="-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-2 py-2 font-medium text-ink hover:bg-accent-soft hover:text-accent-strong"><Phone size={19} className="shrink-0 text-accent" /> {SITE.hq.phoneDisplay}</a></li>
+                  <li><a href={SITE.hq.phoneHref} className="-mx-2 flex min-h-[44px] items-center gap-3 rounded-[8px] px-2 py-2 font-medium text-ink hover:bg-accent-soft hover:text-accent-strong"><Phone size={19} className="shrink-0 text-accent" /> {SITE.hq.phoneDisplay}</a></li>
                   <li>
-                    <a href={whatsappLink("Hello Middle East Holidays, I'd like to plan a trip.")} target="_blank" rel="noreferrer" className="-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-2 py-2 font-medium text-ink hover:bg-accent-soft hover:text-accent-strong">
+                    <a href={whatsappLink("Hello Middle East Holidays, I'd like to plan a trip.")} target="_blank" rel="noreferrer" className="-mx-2 flex min-h-[44px] items-center gap-3 rounded-[8px] px-2 py-2 font-medium text-ink hover:bg-accent-soft hover:text-accent-strong">
                       <MessageCircle size={19} className="shrink-0 text-accent" /> WhatsApp {SITE.hq.whatsappDisplay}
                     </a>
                   </li>
-                  <li><a href={`mailto:${SITE.hq.email}`} className="-mx-2 flex min-h-[44px] items-center gap-3 break-all rounded-xl px-2 py-2 font-medium text-ink hover:bg-accent-soft hover:text-accent-strong"><Mail size={19} className="shrink-0 text-accent" /> {SITE.hq.email}</a></li>
+                  <li><a href={`mailto:${SITE.hq.email}`} className="-mx-2 flex min-h-[44px] items-center gap-3 break-all rounded-[8px] px-2 py-2 font-medium text-ink hover:bg-accent-soft hover:text-accent-strong"><Mail size={19} className="shrink-0 text-accent" /> {SITE.hq.email}</a></li>
                   <li className="flex items-center gap-3"><Clock3 size={19} className="text-accent" /> Support available 24/7</li>
                 </ul>
               </div>
@@ -55,7 +55,7 @@ export default async function ContactPage({
               <a
                 href={whatsappLink("Hello Middle East Holidays, I'd like to plan a trip.")}
                 target="_blank" rel="noreferrer"
-                className="liquid-glass liquid-green flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 py-4 font-bold transition-transform hover:scale-[1.02] active:scale-95"
+                className="btn-primary flex min-h-[52px] items-center justify-center gap-2 px-6 py-4 font-bold transition-transform"
               >
                 <MessageCircle size={19} /> Message us on WhatsApp
               </a>
