@@ -51,7 +51,7 @@ export default async function DestinationPage({
       <section className="container-x section-pad ">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
-            <h2 className="font-display text-4xl font-bold leading-tight text-ink">
+            <h2 className="font-display text-4xl font-bold leading-tight text-ink [text-wrap:balance]">
               Discover {dest.country} with our special tours
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">{dest.longBlurb}</p>
